@@ -179,8 +179,11 @@ function enhanceWalinePagination(target) {
 
   if (pager.root !== root) {
     pager.observer?.disconnect();
+    pager.observer = null;
     pager.root = root;
     pager.navigation = null;
+    pager.sortHandler = null;
+    pager.sortHandlerRoot = null;
     pager.navigating = false;
   }
 
@@ -248,7 +251,7 @@ function enhanceWalinePagination(target) {
     navigation.dataset.listenerAttached = "true";
   }
 
-  if (!pager.sortHandler) {
+  if (pager.sortHandlerRoot !== root) {
     pager.sortHandler = (event) => {
       if (!(event.target instanceof Element)) return;
       const item = event.target.closest(".wl-sort li");
@@ -260,6 +263,7 @@ function enhanceWalinePagination(target) {
         update();
       }
     };
+    pager.sortHandlerRoot = root;
     root.addEventListener("click", pager.sortHandler, true);
   }
 
@@ -375,6 +379,7 @@ async function navigateWalinePage(target, targetPage, pager) {
   state.avatarObserver = null;
   state.avatarObserverRoot = null;
   pager.observer?.disconnect();
+  state.updateWalinePagination = null;
 
   state.instance?.destroy();
   state.instance = null;
