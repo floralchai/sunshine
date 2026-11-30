@@ -14,9 +14,7 @@ configuration:
     - .obsidian
   theme:
     fontOrigin: googleFonts
-    # Download the same Google font families at build time and serve them
-    # locally, avoiding a render-blocking fonts.googleapis.com stylesheet.
-    cdnCaching: false
+    cdnCaching: true
     typography:
       header: Nunito
       body: Source Serif 4
