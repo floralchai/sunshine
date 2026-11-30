@@ -1326,10 +1326,19 @@ footer ul a[href$="/index.xml"]:focus-visible {
 
 /* Footer back-to-top link: compact pastel pixel-style control. */
 .back-to-top {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: .8rem 1rem 1.25rem;
+  display: none;
+  position: fixed;
+  right: 10px;
+  bottom: 15px;
+  z-index: 1000;
+  justify-content: flex-end;
+  width: auto;
+  padding: 0;
+  pointer-events: none;
+}
+
+.back-to-top button {
+  pointer-events: auto;
 }
 
 .back-to-top button {
