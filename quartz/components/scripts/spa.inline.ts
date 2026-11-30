@@ -68,7 +68,12 @@ async function _navigate(url: URL, isBack: boolean = false) {
   isNavigating = true
   startLoading()
   p = p || new DOMParser()
-  const contents = await fetchCanonical(url)
+  // Do not leave the progress indicator or navigation locked forever if
+  // Neocities is slow or an intermediary connection stalls. Fall back to a
+  // normal browser navigation after a short bounded wait.
+  const controller = new AbortController()
+  const navigationTimeout = window.setTimeout(() => controller.abort(), 8000)
+  const contents = await fetchCanonical(url, controller.signal)
     .then((res) => {
       const contentType = res.headers.get("content-type")
       if (contentType?.startsWith("text/html")) {
@@ -79,6 +84,9 @@ async function _navigate(url: URL, isBack: boolean = false) {
     })
     .catch(() => {
       window.location.assign(url)
+    })
+    .finally(() => {
+      window.clearTimeout(navigationTimeout)
     })
 
   if (!contents) return
