@@ -210,8 +210,18 @@ function enhanceWalinePagination(target) {
     const totalPages = Math.max(1, Number(state.totalCommentPages) || 1);
     state.commentPage = Math.max(1, Math.min(Number(state.commentPage) || 1, totalPages));
     const indicator = navigation.querySelector(".waline-page-indicator");
-    if (indicator) indicator.textContent = "Page " + state.commentPage + " of " + totalPages;
-    navigation.hidden = totalPages <= 1;
+    const pageLabel = "Page " + state.commentPage + " of " + totalPages;
+    // Avoid replacing the same text node on every observer callback. This
+    // observer watches the Waline subtree, including the pagination label;
+    // unconditional textContent writes would retrigger it forever and hang
+    // the browser renderer (Chrome RESULT_CODE_HUNG).
+    if (indicator && indicator.textContent !== pageLabel) {
+      indicator.textContent = pageLabel;
+    }
+    const shouldHideNavigation = totalPages <= 1;
+    if (navigation.hidden !== shouldHideNavigation) {
+      navigation.hidden = shouldHideNavigation;
+    }
 
     navigation.querySelectorAll("button[data-page]").forEach((button) => {
       const value = button.getAttribute("data-page");
