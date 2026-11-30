@@ -147,11 +147,16 @@ function enhanceWalinePagination(target) {
       if (!button || pager.navigating || button.disabled) return;
       const value = button.getAttribute("data-page");
       const total = Math.max(1, Math.ceil((getTotalCount() ?? getCards().length) / 10));
-      const nextPage = value === "previous"
-        ? pager.page - 1
-        : value === "next"
-          ? pager.page + 1
-          : Number.parseInt(value || "", 10);
+      const totalPages = Math.max(1, Math.ceil((getTotalCount() ?? getCards().length) / 10));
+      const nextPage = value === "first"
+        ? 1
+        : value === "previous"
+          ? pager.page - 1
+          : value === "next"
+            ? pager.page + 1
+            : value === "last"
+              ? totalPages
+              : Number.parseInt(value || "", 10);
       if (Number.isFinite(nextPage) && nextPage >= 1 && nextPage <= total) {
         void goToPage(nextPage);
       }
@@ -161,56 +166,48 @@ function enhanceWalinePagination(target) {
   }
 
   function updateNavigation(totalPages) {
-    const pages = [];
-    if (totalPages <= 5) {
-      for (let page = 1; page <= totalPages; page++) pages.push(page);
-    } else if (pager.page <= 3) {
-      pages.push(1, 2, 3, 4, 5, totalPages);
-    } else if (pager.page >= totalPages - 2) {
-      pages.push(1, totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
-    } else {
-      pages.push(1, pager.page - 1, pager.page, pager.page + 1, totalPages);
-    }
-
-    const signature = pages.join(",") + "|" + totalPages;
+    const signature = String(totalPages);
     if (navigation.dataset.signature !== signature) {
       navigation.replaceChildren();
-      const addButton = (label, value, className) => {
+      const addButton = (label, value, ariaLabel) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "waline-page-button" + (className ? " " + className : "");
-        button.setAttribute("data-page", String(value));
+        button.className = "waline-page-button";
+        button.setAttribute("data-page", value);
+        button.setAttribute("aria-label", ariaLabel);
+        button.title = ariaLabel;
         button.textContent = label;
         navigation.append(button);
       };
-      addButton("Previous", "previous", "waline-page-direction");
-      let previous = 0;
-      pages.forEach((page) => {
-        if (previous && page - previous > 1) {
-          const dots = document.createElement("span");
-          dots.className = "waline-page-ellipsis";
-          dots.setAttribute("aria-hidden", "true");
-          dots.textContent = "…";
-          navigation.append(dots);
-        }
-        addButton(String(page), page, "waline-page-number");
-        previous = page;
-      });
-      addButton("Next", "next", "waline-page-direction");
+
+      addButton("<--", "first", "First comment page");
+      addButton("<-", "previous", "Previous comment page");
+
+      const indicator = document.createElement("span");
+      indicator.className = "waline-page-indicator";
+      indicator.setAttribute("aria-live", "polite");
+      navigation.append(indicator);
+
+      addButton("->", "next", "Next comment page");
+      addButton("-->", "last", "Last comment page");
       navigation.dataset.signature = signature;
     }
 
     navigation.hidden = totalPages <= 1;
+    const indicator = navigation.querySelector(".waline-page-indicator");
+    if (indicator) indicator.textContent = "Page " + pager.page + " of " + totalPages;
+
     navigation.querySelectorAll("button[data-page]").forEach((button) => {
       const value = button.getAttribute("data-page");
-      const page = Number.parseInt(value || "", 10);
       button.disabled = pager.navigating
+        || (value === "first" && pager.page <= 1)
         || (value === "previous" && pager.page <= 1)
-        || (value === "next" && pager.page >= totalPages);
-      if (Number.isFinite(page) && page === pager.page) {
-        button.setAttribute("aria-current", "page");
-      } else {
-        button.removeAttribute("aria-current");
+        || (value === "next" && pager.page >= totalPages)
+        || (value === "last" && pager.page >= totalPages);
+      if (value === "first" || value === "previous") {
+        button.setAttribute("aria-disabled", button.disabled ? "true" : "false");
+      } else if (value === "next" || value === "last") {
+        button.setAttribute("aria-disabled", button.disabled ? "true" : "false");
       }
     });
   }
@@ -758,27 +755,26 @@ WalineComments.css = `
   display: none !important;
 }
 .waline-comments #waline-comments-mount .waline-page-button {
-  min-width: 2.1rem;
-  padding: .35rem .65rem !important;
+  min-width: 2.25rem;
+  padding: .4rem .55rem !important;
   border: 1.5px solid #d9c9ed !important;
   border-radius: .5rem !important;
   background: #f8f3ff !important;
   color: #684c8a !important;
   cursor: pointer;
+  font-family: monospace;
+  font-size: .9rem;
   font-weight: 700;
 }
-.waline-comments #waline-comments-mount .waline-page-button[aria-current="page"] {
-  border-color: #9b83c9 !important;
-  background: #9b83c9 !important;
-  color: #fff !important;
+.waline-comments #waline-comments-mount .waline-page-indicator {
+  padding: 0 .35rem;
+  color: #796b8c;
+  white-space: nowrap;
+  font-size: .85rem;
 }
 .waline-comments #waline-comments-mount .waline-page-button:disabled {
   cursor: default;
-  opacity: .45;
-}
-.waline-comments #waline-comments-mount .waline-page-ellipsis {
-  padding: 0 .2rem;
-  color: #8c7d98;
+  opacity: .4;
 }
 
 /* Replies use a single soft left rail instead of a full card border. */
