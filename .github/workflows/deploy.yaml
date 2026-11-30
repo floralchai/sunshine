@@ -86,3 +86,18 @@ jobs:
           cleanup: true
           neocities_supporter: false
           preview_before_deploy: true
+
+      - name: Verify the published homepage is reachable
+        run: |
+          set -euo pipefail
+          PAGE_FILE="$(mktemp)"
+          STATUS="$(curl --location --silent --show-error --fail \
+            --connect-timeout 10 --max-time 30 \
+            --retry 4 --retry-delay 3 --retry-all-errors \
+            --output "$PAGE_FILE" --write-out '%{http_code}' \
+            https://tawnyflor.neocities.org/)"
+          echo "Published homepage returned HTTP ${STATUS}."
+          test "$STATUS" = "200"
+          grep -q "Welcome to Tawny Flor" "$PAGE_FILE"
+          grep -q 'id="waline-comments-mount"' "$PAGE_FILE"
+          echo "Homepage HTML and the Waline mount are publicly reachable."
