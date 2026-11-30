@@ -17,12 +17,72 @@ const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   avatarObserver: null,
   avatarObserverRoot: null,
   loadingObserver: null,
+  initFunction: null,
+  requestedPage: null,
+  commentPage: 1,
+  totalCommentPages: 1,
+  commentSort: "latest",
+  paginationRun: 0,
+  originalFetch: null,
+  fetchInterceptorInstalled: false,
 });
 
 state.target ??= null;
 state.currentPath ??= null;
 state.clientPromise ??= null;
 state.pendingKey ??= null;
+state.initFunction ??= null;
+state.requestedPage ??= null;
+state.commentPage ??= 1;
+state.totalCommentPages ??= 1;
+state.commentSort ??= "latest";
+state.paginationRun ??= 0;
+
+if (!state.fetchInterceptorInstalled) {
+  state.originalFetch = window.fetch.bind(window);
+  window.fetch = async (input, options) => {
+    const request = input instanceof Request ? input : null;
+    const requestUrl = request ? request.url : String(input);
+    const method = String(options?.method || request?.method || "GET").toUpperCase();
+    let url;
+    try {
+      url = new URL(requestUrl, window.location.href);
+    } catch {
+      return state.originalFetch(input, options);
+    }
+
+    const isCommentList =
+      method === "GET" &&
+      url.origin === new URL(serverURL).origin &&
+      url.pathname.endsWith("/api/comment") &&
+      url.searchParams.has("path");
+
+    if (isCommentList && state.requestedPage !== null) {
+      url.searchParams.set("page", String(state.requestedPage));
+      url.searchParams.set("pageSize", "10");
+      state.requestedPage = null;
+
+      if (request) {
+        input = new Request(url.toString(), request);
+      } else {
+        input = url.toString();
+      }
+    }
+
+    const response = await state.originalFetch(input, options);
+    if (isCommentList && url.searchParams.get("path") === state.currentPath) {
+      response.clone().json().then((payload) => {
+        const pages = Number(payload?.data?.totalPages);
+        if (Number.isFinite(pages) && pages >= 0) {
+          state.totalCommentPages = Math.max(1, pages);
+          state.updateWalinePagination?.();
+        }
+      }).catch(() => {});
+    }
+    return response;
+  };
+  state.fetchInterceptorInstalled = true;
+}
 
 if (!state.feelingHandler) {
   state.feelingHandler = (event) => {
@@ -108,31 +168,20 @@ function setWalineStatus(target, message, visible = true) {
 function enhanceWalinePagination(target) {
   if (!target) return;
   const root = target.querySelector("[data-waline]");
-  if (!root) return;
+  const list = root?.querySelector(".wl-cards");
+  if (!root || !list) return;
 
   let pager = target.__walinePagination;
   if (!pager) {
-    pager = { page: 1, lastCardCount: 0, navigating: false, root: null, observer: null };
+    pager = { root: null, navigation: null, observer: null, navigating: false, sortHandler: null };
     target.__walinePagination = pager;
   }
-
-  const getCards = () => Array.from(root.querySelectorAll(".wl-cards > .wl-card-item"));
-  const getTotalCount = () => {
-    const countNode = root.querySelector(".wl-count .wl-num");
-    if (!countNode) return null;
-    const parsed = Number.parseInt(countNode.textContent || "", 10);
-    return Number.isFinite(parsed) ? parsed : null;
-  };
-  const getMoreButton = () => Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
-    .find((button) => !/refresh/i.test(button.textContent || ""));
 
   if (pager.root !== root) {
     pager.observer?.disconnect();
     pager.root = root;
-    pager.lastCardCount = 0;
-    pager.page = 1;
-    pager.observer = new MutationObserver(sync);
-    pager.observer.observe(root, { childList: true, subtree: true });
+    pager.navigation = null;
+    pager.navigating = false;
   }
 
   let navigation = root.querySelector(".waline-page-navigation");
@@ -140,151 +189,203 @@ function enhanceWalinePagination(target) {
     navigation = document.createElement("nav");
     navigation.className = "waline-page-navigation";
     navigation.setAttribute("aria-label", "Comment pages");
+    navigation.innerHTML =
+      '<button type="button" class="waline-page-button" data-page="first" aria-label="First comment page" title="First page">&lt;--</button>' +
+      '<button type="button" class="waline-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">&lt;-</button>' +
+      '<span class="waline-page-indicator" aria-live="polite">Page 1 of 1</span>' +
+      '<button type="button" class="waline-page-button" data-page="next" aria-label="Next comment page" title="Next page">-&gt;</button>' +
+      '<button type="button" class="waline-page-button" data-page="last" aria-label="Last comment page" title="Last page">--&gt;</button>';
+    list.insertAdjacentElement("afterend", navigation);
+  }
+  pager.navigation = navigation;
+
+  const update = () => {
+    const totalPages = Math.max(1, Number(state.totalCommentPages) || 1);
+    state.commentPage = Math.max(1, Math.min(Number(state.commentPage) || 1, totalPages));
+    const indicator = navigation.querySelector(".waline-page-indicator");
+    if (indicator) indicator.textContent = "Page " + state.commentPage + " of " + totalPages;
+    navigation.hidden = totalPages <= 1;
+
+    navigation.querySelectorAll("button[data-page]").forEach((button) => {
+      const value = button.getAttribute("data-page");
+      button.disabled = pager.navigating
+        || ((value === "first" || value === "previous") && state.commentPage <= 1)
+        || ((value === "next" || value === "last") && state.commentPage >= totalPages);
+      button.setAttribute("aria-disabled", button.disabled ? "true" : "false");
+    });
+
+    // Hide Waline's built-in "Load More" control. The arrows request a fresh
+    // server page instead of appending another batch to the current list.
+    const moreOperation = Array.from(root.querySelectorAll(".wl-operation > .wl-btn"))
+      .find((button) => !/refresh/i.test(button.textContent || ""))
+      ?.closest(".wl-operation");
+    if (moreOperation) moreOperation.hidden = true;
+  };
+
+  state.updateWalinePagination = update;
+
+  if (!navigation.dataset.listenerAttached) {
     navigation.addEventListener("click", (event) => {
       const button = event.target instanceof Element
         ? event.target.closest("button[data-page]")
         : null;
       if (!button || pager.navigating || button.disabled) return;
+
       const value = button.getAttribute("data-page");
-      const total = Math.max(1, Math.ceil((getTotalCount() ?? getCards().length) / 10));
-      const totalPages = Math.max(1, Math.ceil((getTotalCount() ?? getCards().length) / 10));
-      const nextPage = value === "first"
+      const totalPages = Math.max(1, Number(state.totalCommentPages) || 1);
+      const targetPage = value === "first"
         ? 1
         : value === "previous"
-          ? pager.page - 1
+          ? state.commentPage - 1
           : value === "next"
-            ? pager.page + 1
-            : value === "last"
-              ? totalPages
-              : Number.parseInt(value || "", 10);
-      if (Number.isFinite(nextPage) && nextPage >= 1 && nextPage <= total) {
-        void goToPage(nextPage);
+            ? state.commentPage + 1
+            : totalPages;
+
+      if (targetPage >= 1 && targetPage <= totalPages && targetPage !== state.commentPage) {
+        void navigateWalinePage(target, targetPage, pager);
       }
     });
-    const cardsList = root.querySelector(".wl-cards");
-    if (cardsList) cardsList.insertAdjacentElement("afterend", navigation);
+    navigation.dataset.listenerAttached = "true";
   }
 
-  function updateNavigation(totalPages) {
-    const signature = String(totalPages);
-    if (navigation.dataset.signature !== signature) {
-      navigation.replaceChildren();
-      const addButton = (label, value, ariaLabel) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "waline-page-button";
-        button.setAttribute("data-page", value);
-        button.setAttribute("aria-label", ariaLabel);
-        button.title = ariaLabel;
-        button.textContent = label;
-        navigation.append(button);
-      };
-
-      addButton("<--", "first", "First comment page");
-      addButton("<-", "previous", "Previous comment page");
-
-      const indicator = document.createElement("span");
-      indicator.className = "waline-page-indicator";
-      indicator.setAttribute("aria-live", "polite");
-      navigation.append(indicator);
-
-      addButton("->", "next", "Next comment page");
-      addButton("-->", "last", "Last comment page");
-      navigation.dataset.signature = signature;
-    }
-
-    navigation.hidden = totalPages <= 1;
-    const indicator = navigation.querySelector(".waline-page-indicator");
-    if (indicator) indicator.textContent = "Page " + pager.page + " of " + totalPages;
-
-    navigation.querySelectorAll("button[data-page]").forEach((button) => {
-      const value = button.getAttribute("data-page");
-      button.disabled = pager.navigating
-        || (value === "first" && pager.page <= 1)
-        || (value === "previous" && pager.page <= 1)
-        || (value === "next" && pager.page >= totalPages)
-        || (value === "last" && pager.page >= totalPages);
-      if (value === "first" || value === "previous") {
-        button.setAttribute("aria-disabled", button.disabled ? "true" : "false");
-      } else if (value === "next" || value === "last") {
-        button.setAttribute("aria-disabled", button.disabled ? "true" : "false");
+  if (!pager.sortHandler) {
+    pager.sortHandler = (event) => {
+      if (!(event.target instanceof Element)) return;
+      const item = event.target.closest(".wl-sort li");
+      if (!item) return;
+      const sorting = item.textContent?.trim().toLowerCase();
+      if (["latest", "oldest", "hottest"].includes(sorting)) {
+        state.commentSort = sorting;
+        state.commentPage = 1;
+        update();
       }
-    });
+    };
+    root.addEventListener("click", pager.sortHandler, true);
   }
 
-  function renderCurrentPage(cards, totalPages) {
-    pager.page = Math.max(1, Math.min(pager.page, totalPages));
-    const start = (pager.page - 1) * 10;
-    cards.forEach((card, index) => {
-      const visible = index >= start && index < start + 10;
-      card.hidden = !visible;
-      card.style.display = visible ? "" : "none";
-    });
-    updateNavigation(totalPages);
+  if (!pager.observer) {
+    pager.observer = new MutationObserver(update);
+    pager.observer.observe(root, { childList: true, subtree: true });
   }
 
-  function sync() {
-    const cards = getCards();
-    if (cards.length < pager.lastCardCount) pager.page = 1;
-    pager.lastCardCount = cards.length;
-
-    const count = getTotalCount();
-    const totalPages = Math.max(1, Math.ceil(Math.max(count ?? cards.length, cards.length) / 10));
-    const moreButton = getMoreButton();
-    const moreOperation = moreButton?.closest(".wl-operation");
-    if (moreOperation) moreOperation.hidden = true;
-
-    renderCurrentPage(cards, totalPages);
-  }
-
-  async function goToPage(pageNumber) {
-    const cards = getCards();
-    const totalCount = getTotalCount();
-    const totalPages = Math.max(1, Math.ceil(Math.max(totalCount ?? cards.length, cards.length) / 10));
-    if (pageNumber === pager.page || pageNumber < 1 || pageNumber > totalPages) return;
-
-    pager.navigating = true;
-    updateNavigation(totalPages);
-
-    const requiredCards = totalCount === null
-      ? pageNumber * 10
-      : Math.min(pageNumber * 10, totalCount);
-
-    while (getCards().length < requiredCards) {
-      const moreButton = getMoreButton();
-      if (!moreButton) break;
-      const before = getCards().length;
-      const list = root.querySelector(".wl-cards");
-      if (!list) break;
-
-      const loaded = await new Promise((resolve) => {
-        let finished = false;
-        const finish = (value) => {
-          if (finished) return;
-          finished = true;
-          observer.disconnect();
-          window.clearTimeout(timeout);
-          resolve(value);
-        };
-        const observer = new MutationObserver(() => {
-          if (getCards().length > before) finish(true);
-        });
-        observer.observe(list, { childList: true });
-        const timeout = window.setTimeout(() => finish(getCards().length > before), 12000);
-        moreButton.click();
-      });
-
-      if (!loaded) break;
-    }
-
-    if (getCards().length > (pageNumber - 1) * 10) pager.page = pageNumber;
-    pager.navigating = false;
-    sync();
-  }
-  
-  sync();
+  update();
 }
 
+function captureWalineDraft(target) {
+  return {
+    fields: Array.from(target.querySelectorAll(".wl-header-item input")).map((input) => input.value),
+    comment: target.querySelector("textarea")?.value || "",
+  };
+}
+
+function restoreWalineDraft(target, draft) {
+  if (!draft || (!draft.comment && !draft.fields.some(Boolean))) return;
+
+  const apply = () => {
+    const fields = Array.from(target.querySelectorAll(".wl-header-item input"));
+    const textarea = target.querySelector("textarea");
+    if (!fields.length && !textarea) return false;
+
+    fields.forEach((input, index) => {
+      if (draft.fields[index]) {
+        input.value = draft.fields[index];
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    if (textarea && draft.comment) {
+      textarea.value = draft.comment;
+      textarea.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return true;
+  };
+
+  const observer = new MutationObserver(() => {
+    if (apply()) observer.disconnect();
+  });
+  observer.observe(target, { childList: true, subtree: true });
+  if (apply()) observer.disconnect();
+}
+
+function mountWalinePage(target, path, page, draft = null) {
+  if (!state.initFunction || !target?.isConnected) return;
+
+  state.requestedPage = page;
+  state.commentPage = page;
+  state.target = target;
+  state.currentPath = path;
+  setWalineStatus(target, "Loading comments… ♡", true);
+
+  state.instance = state.initFunction({
+    el: target,
+    serverURL,
+    path,
+    lang: "en",
+    dark: false,
+    login: "disable",
+    meta: ["nick", "mail", "link"],
+    requiredMeta: ["nick"],
+    commentSorting: state.commentSort || "latest",
+    pageSize: 10,
+    placeholder: "Leave a kind little note. Be gentle and keep it friendly ♡",
+    emoji: [{
+      name: "Tawny Flor Pixel",
+      folder: "https://tawnyflor.neocities.org/static/waline-emoji/",
+      prefix: "tf_",
+      type: "svg",
+      icon: "flower",
+      items: ["flower", "heart", "star", "sparkle", "rainbow", "bunny", "cat", "mushroom", "coffee", "moon", "leaf", "peach"],
+    }],
+    // au by KDDI Type F (2012) reaction artwork.
+    reaction: [
+      "https://em-content.zobj.net/source/au-kddi/190/sparkles_2728.png",
+      "https://em-content.zobj.net/source/au-kddi/190/heavy-black-heart_2764.png",
+      "https://em-content.zobj.net/source/au-kddi/190/astonished-face_1f632.png",
+      "https://em-content.zobj.net/source/au-kddi/190/crying-face_1f622.png",
+      "https://em-content.zobj.net/source/au-kddi/190/face-with-tears-of-joy_1f602.png",
+    ],
+    locale: {
+      refresh: "",
+      reactionTitle: "How does this page make you feel?",
+      reaction0: "Superb",
+      reaction1: "Love",
+      reaction2: "Wow",
+      reaction3: "Sad",
+      reaction4: "Laugh",
+    },
+  });
+
+  watchChiikawaAvatars();
+  watchWalineReady(target);
+  restoreWalineDraft(target, draft);
+}
+
+async function navigateWalinePage(target, targetPage, pager) {
+  const totalPages = Math.max(1, Number(state.totalCommentPages) || 1);
+  if (pager.navigating || targetPage < 1 || targetPage > totalPages || targetPage === state.commentPage) return;
+
+  const run = ++state.paginationRun;
+  pager.navigating = true;
+  state.commentPage = targetPage;
+  state.updateWalinePagination?.();
+
+  const draft = captureWalineDraft(target);
+  state.loadingObserver?.disconnect();
+  state.loadingObserver = null;
+  state.avatarObserver?.disconnect();
+  state.avatarObserver = null;
+  state.avatarObserverRoot = null;
+  pager.observer?.disconnect();
+
+  state.instance?.destroy();
+  state.instance = null;
+  target.replaceChildren();
+
+  // A new Waline instance receives one API request with the selected page and
+  // pageSize=10. This replaces the old comments rather than appending to them.
+  if (run !== state.paginationRun) return;
+  mountWalinePage(target, window.location.pathname, targetPage, draft);
+  pager.navigating = false;
+}
 function watchWalineReady(target) {
   state.loadingObserver?.disconnect();
   state.loadingObserver = null;
@@ -330,6 +431,9 @@ function watchWalineReady(target) {
 }
 
 function destroyWaline() {
+  state.paginationRun += 1;
+  state.requestedPage = null;
+  state.updateWalinePagination = null;
   state.loadingObserver?.disconnect();
   state.loadingObserver = null;
   state.avatarObserver?.disconnect();
@@ -387,49 +491,11 @@ function mountWaline() {
       ) return;
 
       destroyWaline();
-      state.instance = init({
-        el: target,
-        serverURL,
-        path,
-        lang: "en",
-        dark: false,
-        login: "disable",
-        meta: ["nick", "mail", "link"],
-        requiredMeta: ["nick"],
-        commentSorting: "latest",
-        pageSize: 10,
-        placeholder: "Leave a kind little note. Be gentle and keep it friendly ♡",
-        emoji: [{
-          name: "Tawny Flor Pixel",
-          folder: "https://tawnyflor.neocities.org/static/waline-emoji/",
-          prefix: "tf_",
-          type: "svg",
-          icon: "flower",
-          items: ["flower", "heart", "star", "sparkle", "rainbow", "bunny", "cat", "mushroom", "coffee", "moon", "leaf", "peach"],
-        }],
-        // au by KDDI Type F (2012) reaction artwork.
-        reaction: [
-          "https://em-content.zobj.net/source/au-kddi/190/sparkles_2728.png",
-          "https://em-content.zobj.net/source/au-kddi/190/heavy-black-heart_2764.png",
-          "https://em-content.zobj.net/source/au-kddi/190/astonished-face_1f632.png",
-          "https://em-content.zobj.net/source/au-kddi/190/crying-face_1f622.png",
-          "https://em-content.zobj.net/source/au-kddi/190/face-with-tears-of-joy_1f602.png",
-        ],
-        locale: {
-          // Keep the error state quiet; the page-level status handles the message.
-          refresh: "",
-          reactionTitle: "How does this page make you feel?",
-          reaction0: "Superb",
-          reaction1: "Love",
-          reaction2: "Wow",
-          reaction3: "Sad",
-          reaction4: "Laugh",
-        },
-      });
-      state.target = target;
-      state.currentPath = path;
-      watchChiikawaAvatars();
-      watchWalineReady(target);
+      state.initFunction = init;
+      state.commentPage = 1;
+      state.totalCommentPages = 1;
+      state.commentSort = "latest";
+      mountWalinePage(target, path, 1);
     })
     .catch((error) => {
       setWalineStatus(target, "Comments are temporarily unavailable.", true);
