@@ -507,10 +507,11 @@ function mountWaline() {
   // Do not show a loading banner: the page renders independently of Waline.
   setWalineStatus(target, "", false);
 
-  state.clientPromise ??= Promise.all([
-    import(clientModuleURL),
-    loadWalineStyles(),
-  ]).then(([{ init }]) => init)
+  // The stylesheet is optional for initialisation. Start it in parallel, but
+  // never let a slow or stalled CSS CDN request block the comment form.
+  void loadWalineStyles();
+  state.clientPromise ??= import(clientModuleURL)
+    .then(({ init }) => init)
     .catch((error) => {
       state.clientPromise = null;
       throw error;
@@ -548,57 +549,39 @@ function mountWaline() {
     });
 }
 
-// Defer the comment client and its stylesheet until the comment section is
-// near the viewport. This keeps the site's initial render independent of the
-// remote Waline CDN and server response.
+// Mount as soon as the component exists. The script and stylesheet are both
+// requested asynchronously, so this does not block the page's first render.
+// A one-shot observer covers Quartz SPA transitions where the component is
+// inserted just after the navigation event.
 function scheduleWalineMount() {
-  const target = document.getElementById("waline-comments-mount");
-  const path = window.location.pathname;
-
-  if (!target) {
-    destroyWaline();
-    state.pendingKey = null;
-    state.pendingPath = null;
-    return;
-  }
-
-  if (state.target === target && state.instance && state.currentPath === path) {
-    watchChiikawaAvatars();
-    return;
-  }
-  if (state.pendingKey === target && state.pendingPath === path) return;
-
   state.startObserver?.disconnect();
   state.startObserver = null;
 
-  if (state.target && (state.target !== target || state.currentPath !== path)) {
-    destroyWaline();
-  }
+  const mountWhenPresent = () => {
+    const target = document.getElementById("waline-comments-mount");
+    if (!target) return false;
 
-  const start = () => {
     state.startObserver?.disconnect();
     state.startObserver = null;
-    if (document.getElementById("waline-comments-mount") === target &&
-        window.location.pathname === path) {
-      mountWaline();
-    }
+    mountWaline();
+    return true;
   };
 
-  const section = target.closest(".waline-comments") || target;
-  if ("IntersectionObserver" in window) {
-    state.startObserver = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) start();
-    }, { rootMargin: "900px 0px" });
-    state.startObserver.observe(section);
-  } else if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(start, { timeout: 1800 });
-  } else {
-    window.setTimeout(start, 0);
+  if (mountWhenPresent()) return;
+
+  if (document.documentElement) {
+    const observer = new MutationObserver(() => {
+      if (mountWhenPresent()) observer.disconnect();
+    });
+    state.startObserver = observer;
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    // Close the small gap between the first lookup and observer registration.
+    if (mountWhenPresent()) observer.disconnect();
   }
 }
 
-// The nav event is Quartz's SPA lifecycle hook. Re-arm the near-viewport
-// loader after each client-side page transition.
+// The nav event is Quartz's SPA lifecycle hook. Re-arm the one-shot DOM
+// observer after every in-site navigation and initialise immediately on load.
 if (!state.handler) {
   state.handler = () => scheduleWalineMount();
   document.addEventListener("nav", state.handler);
