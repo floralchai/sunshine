@@ -6,6 +6,7 @@ const WALINE_CLIENT_CSS = "https://unpkg.com/@waline/client@v3/dist/waline.css"
 const walineClientScript = WALINE_SERVER_URL
   ? `const serverURL = ${JSON.stringify(WALINE_SERVER_URL)};
 const clientModuleURL = "https://unpkg.com/@waline/client@v3/dist/waline.js";
+const clientCssURL = "https://unpkg.com/@waline/client@v3/dist/waline.css";
 const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   instance: null,
   target: null,
@@ -14,6 +15,8 @@ const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   clientPromise: null,
   pendingKey: null,
   mountObserver: null,
+  startObserver: null,
+  stylesheetPromise: null,
   avatarObserver: null,
   avatarObserverRoot: null,
   loadingObserver: null,
@@ -31,6 +34,8 @@ state.target ??= null;
 state.currentPath ??= null;
 state.clientPromise ??= null;
 state.pendingKey ??= null;
+state.startObserver ??= null;
+state.stylesheetPromise ??= null;
 state.initFunction ??= null;
 state.requestedPage ??= null;
 state.commentPage ??= 1;
@@ -317,7 +322,9 @@ function mountWalinePage(target, path, page, draft = null) {
   state.commentPage = page;
   state.target = target;
   state.currentPath = path;
-  setWalineStatus(target, "Loading comments… ♡", true);
+  // The page itself is already visible. Keep the comment mount quiet while
+  // its deferred client and API request complete.
+  setWalineStatus(target, "", false);
 
   state.instance = state.initFunction({
     el: target,
@@ -437,6 +444,8 @@ function watchWalineReady(target) {
 
 function destroyWaline() {
   state.paginationRun += 1;
+  state.startObserver?.disconnect();
+  state.startObserver = null;
   state.requestedPage = null;
   state.updateWalinePagination = null;
   state.loadingObserver?.disconnect();
@@ -452,6 +461,29 @@ function destroyWaline() {
   state.instance = null;
   state.target = null;
   state.currentPath = null;
+}
+
+function loadWalineStyles() {
+  if (state.stylesheetPromise) return state.stylesheetPromise;
+
+  state.stylesheetPromise = new Promise((resolve) => {
+    const existing = document.getElementById("tawny-flor-waline-css");
+    if (existing) {
+      resolve();
+      return;
+    }
+
+    const link = document.createElement("link");
+    link.id = "tawny-flor-waline-css";
+    link.rel = "stylesheet";
+    link.href = clientCssURL;
+    // A CSS CDN failure must not prevent the rest of the page from working.
+    link.onload = () => resolve();
+    link.onerror = () => resolve();
+    document.head.append(link);
+  });
+
+  return state.stylesheetPromise;
 }
 
 function mountWaline() {
@@ -473,10 +505,13 @@ function mountWaline() {
 
   if (state.pendingKey === target && state.pendingPath === path) return;
 
-  setWalineStatus(target, "Loading comments… ♡", true);
+  // Do not show a loading banner: the page renders independently of Waline.
+  setWalineStatus(target, "", false);
 
-  state.clientPromise ??= import(clientModuleURL)
-    .then(({ init }) => init)
+  state.clientPromise ??= Promise.all([
+    import(clientModuleURL),
+    loadWalineStyles(),
+  ]).then(([{ init }]) => init)
     .catch((error) => {
       state.clientPromise = null;
       throw error;
@@ -514,24 +549,63 @@ function mountWaline() {
     });
 }
 
-// The nav event is Quartz's SPA lifecycle hook. The observer is a fallback for
-// DOM swaps and ensures the comment mount is initialized as soon as it exists.
+// Defer the comment client and its stylesheet until the comment section is
+// near the viewport. This keeps the site's initial render independent of the
+// remote Waline CDN and server response.
+function scheduleWalineMount() {
+  const target = document.getElementById("waline-comments-mount");
+  const path = window.location.pathname;
+
+  if (!target) {
+    destroyWaline();
+    state.pendingKey = null;
+    state.pendingPath = null;
+    return;
+  }
+
+  if (state.target === target && state.instance && state.currentPath === path) {
+    watchChiikawaAvatars();
+    return;
+  }
+  if (state.pendingKey === target && state.pendingPath === path) return;
+
+  state.startObserver?.disconnect();
+  state.startObserver = null;
+
+  if (state.target && (state.target !== target || state.currentPath !== path)) {
+    destroyWaline();
+  }
+
+  const start = () => {
+    state.startObserver?.disconnect();
+    state.startObserver = null;
+    if (document.getElementById("waline-comments-mount") === target &&
+        window.location.pathname === path) {
+      mountWaline();
+    }
+  };
+
+  const section = target.closest(".waline-comments") || target;
+  if ("IntersectionObserver" in window) {
+    state.startObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) start();
+    }, { rootMargin: "900px 0px" });
+    state.startObserver.observe(section);
+  } else if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(start, { timeout: 1800 });
+  } else {
+    window.setTimeout(start, 0);
+  }
+}
+
+// The nav event is Quartz's SPA lifecycle hook. Re-arm the near-viewport
+// loader after each client-side page transition.
 if (!state.handler) {
-  state.handler = () => mountWaline();
+  state.handler = () => scheduleWalineMount();
   document.addEventListener("nav", state.handler);
 }
 
-if (!state.mountObserver && document.documentElement) {
-  state.mountObserver = new MutationObserver(() => {
-    const target = document.getElementById("waline-comments-mount");
-    if (target !== state.target || window.location.pathname !== state.currentPath) {
-      mountWaline();
-    }
-  });
-  state.mountObserver.observe(document.documentElement, { childList: true, subtree: true });
-}
-
-mountWaline();`
+scheduleWalineMount();`
   : ""
 
 const WalineComments: QuartzComponent = (_props: QuartzComponentProps) => {
@@ -554,8 +628,7 @@ const WalineComments: QuartzComponent = (_props: QuartzComponentProps) => {
       </div>
       {WALINE_SERVER_URL ? (
         <>
-          <link rel="stylesheet" href={WALINE_CLIENT_CSS} />
-          <p class="waline-loading-status" role="status" aria-live="polite">Loading comments… ♡</p>
+          <p class="waline-loading-status" role="status" aria-live="polite" hidden></p>
           <div id="waline-comments-mount" />
         </>
       ) : (
