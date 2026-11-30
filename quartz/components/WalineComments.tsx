@@ -197,11 +197,11 @@ function enhanceWalinePagination(target) {
     navigation.className = "waline-page-navigation";
     navigation.setAttribute("aria-label", "Comment pages");
     navigation.innerHTML =
-      '<button type="button" class="waline-page-button" data-page="first" aria-label="First comment page" title="First page">&lt;--</button>' +
-      '<button type="button" class="waline-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">&lt;-</button>' +
+      '<button type="button" class="waline-page-button" data-page="first" aria-label="First comment page" title="First page">⇤</button>' +
+      '<button type="button" class="waline-page-button" data-page="previous" aria-label="Previous comment page" title="Previous page">←</button>' +
       '<span class="waline-page-indicator" aria-live="polite">Page 1 of 1</span>' +
-      '<button type="button" class="waline-page-button" data-page="next" aria-label="Next comment page" title="Next page">-&gt;</button>' +
-      '<button type="button" class="waline-page-button" data-page="last" aria-label="Last comment page" title="Last page">--&gt;</button>';
+      '<button type="button" class="waline-page-button" data-page="next" aria-label="Next comment page" title="Next page">→</button>' +
+      '<button type="button" class="waline-page-button" data-page="last" aria-label="Last comment page" title="Last page">⇥</button>';
     list.insertAdjacentElement("afterend", navigation);
   }
   pager.navigation = navigation;
