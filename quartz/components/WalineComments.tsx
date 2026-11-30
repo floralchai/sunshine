@@ -6,7 +6,7 @@ const WALINE_CLIENT_CSS = "https://unpkg.com/@waline/client@v3/dist/waline.css"
 const walineClientScript = WALINE_SERVER_URL
   ? `const serverURL = ${JSON.stringify(WALINE_SERVER_URL)};
 const clientModuleURL = "https://unpkg.com/@waline/client@v3/dist/waline.js";
-const clientCssURL = "https://unpkg.com/@waline/client@v3/dist/waline.css";
+const clientCssURL = ${JSON.stringify(WALINE_CLIENT_CSS)};
 const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   instance: null,
   target: null,
@@ -14,7 +14,6 @@ const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   handler: null,
   clientPromise: null,
   pendingKey: null,
-  mountObserver: null,
   startObserver: null,
   stylesheetPromise: null,
   avatarObserver: null,
