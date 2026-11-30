@@ -72,7 +72,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
   // Neocities is slow or an intermediary connection stalls. Fall back to a
   // normal browser navigation after a short bounded wait.
   const controller = new AbortController()
-  const navigationTimeout = window.setTimeout(() => controller.abort(), 8000)
+  const navigationTimeout = window.setTimeout(() => controller.abort(), 3500)
   const contents = await fetchCanonical(url, controller.signal)
     .then((res) => {
       const contentType = res.headers.get("content-type")
