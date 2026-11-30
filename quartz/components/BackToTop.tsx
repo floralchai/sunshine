@@ -6,7 +6,7 @@ const BackToTop: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
       <button
         type="button"
         data-back-to-top
-        aria-label="Scroll to site header"
+        aria-label="Scroll to top"
       >
         ↑ Back to top
       </button>
@@ -15,17 +15,58 @@ const BackToTop: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
 }
 
 BackToTop.afterDOMLoaded = `
-  document.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return
-    const button = event.target.closest("[data-back-to-top]")
-    if (!button) return
+  const backToTopState = window.__tawnyFlorBackToTop ?? (window.__tawnyFlorBackToTop = {
+    initialized: false,
+    scheduled: false,
+  });
 
-    event.preventDefault()
-    document.querySelector(".site-header")?.scrollIntoView({
-      behavior: "auto",
-      block: "start",
-    })
-  })
+  const updateBackToTopVisibility = () => {
+    const control = document.querySelector(".back-to-top");
+    if (!control) return;
+
+    const shouldShow =
+      window.scrollY > 100 ||
+      document.documentElement.scrollTop > 100 ||
+      document.body.scrollTop > 100;
+
+    const nextDisplay = shouldShow ? "flex" : "none";
+    if (control.style.display !== nextDisplay) {
+      control.style.display = nextDisplay;
+    }
+  };
+
+  if (!backToTopState.initialized) {
+    window.addEventListener("scroll", () => {
+      if (backToTopState.scheduled) return;
+
+      backToTopState.scheduled = true;
+      window.requestAnimationFrame(() => {
+        backToTopState.scheduled = false;
+        updateBackToTopVisibility();
+      });
+    }, { passive: true });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest("[data-back-to-top]");
+      if (!button) return;
+
+      event.preventDefault();
+      const prefersReducedMotion =
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    });
+
+    backToTopState.initialized = true;
+  }
+
+  // Re-check after every Quartz SPA navigation in case the footer was replaced.
+  updateBackToTopVisibility();
 `
 
 export default (() => BackToTop) satisfies QuartzComponentConstructor
