@@ -76,6 +76,23 @@ jobs:
           test "$(grep -o 'class="portfolio-top-nav"' public/index.html | wc -l)" -eq 1
           grep -q 'class="waline-comments"' public/index.html
           grep -q 'id="waline-comments-mount"' public/index.html
+
+          # The shared Waline component must be present on every generated
+          # Quartz page, not only the homepage. The standalone Neocities
+          # not_found.html is intentionally excluded because Neocities serves
+          # it outside the Quartz page layout.
+          PAGE_COUNT=0
+          while IFS= read -r -d '' PAGE_FILE; do
+            PAGE_COUNT=$((PAGE_COUNT + 1))
+            if ! grep -q 'class="waline-comments"' "$PAGE_FILE" \
+              || ! grep -q 'id="waline-comments-mount"' "$PAGE_FILE"; then
+              echo "::error::Waline comment mount missing from $PAGE_FILE"
+              exit 1
+            fi
+          done < <(find public -type f -name '*.html' ! -path 'public/not_found.html' -print0)
+          test "$PAGE_COUNT" -gt 0
+          echo "Verified Waline is rendered on all $PAGE_COUNT generated HTML pages."
+
           grep -R -Fq "${WALINE_SERVER_URL%/}" public/static/scripts
           grep -R -q "/static/waline-client/3.16.3/waline.js" public/static/scripts
           grep -R -q "/static/waline-client/3.16.3/waline.css" public/static/scripts
