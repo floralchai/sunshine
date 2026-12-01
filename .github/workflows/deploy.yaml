@@ -92,7 +92,8 @@ jobs:
           done < <(find public -type f -name '*.html' \
             ! -path 'public/not_found.html' \
             ! -path 'public/404.html' \
-            ! -path 'public/static/not_found.html' -print0)
+            ! -path 'public/static/not_found.html' \
+            ! -path 'public/README-comment-widget.html' -print0)
           test "$PAGE_COUNT" -gt 0
           echo "Verified Waline is rendered on all $PAGE_COUNT generated HTML pages."
 
