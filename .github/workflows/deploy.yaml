@@ -119,3 +119,20 @@ jobs:
           grep -q "Welcome to Tawny Flor" "$PAGE_FILE"
           grep -q 'id="waline-comments-mount"' "$PAGE_FILE"
           echo "Homepage HTML and the Waline mount are publicly reachable."
+
+          CSS_FILE="$(mktemp)"
+          JS_FILE="$(mktemp)"
+          CSS_STATUS="$(curl --location --silent --show-error --fail \
+            --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 2 \
+            --output "$CSS_FILE" --write-out '%{http_code}' \
+            https://tawnyflor.neocities.org/static/waline-client/3.16.3/waline.css)"
+          JS_STATUS="$(curl --location --silent --show-error --fail \
+            --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 2 \
+            --output "$JS_FILE" --write-out '%{http_code}' \
+            https://tawnyflor.neocities.org/static/waline-client/3.16.3/waline.js)"
+          test "$CSS_STATUS" = "200"
+          test "$JS_STATUS" = "200"
+          test -s "$CSS_FILE"
+          test -s "$JS_FILE"
+          grep -q 'wl-panel' "$CSS_FILE"
+          echo "Pinned Waline CSS and JavaScript assets are publicly reachable."
