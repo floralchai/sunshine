@@ -12,8 +12,10 @@ const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   target: null,
   currentPath: null,
   handler: null,
+  preNavHandler: null,
   clientPromise: null,
   pendingKey: null,
+  pendingPath: null,
   startObserver: null,
   stylesheetPromise: null,
   avatarObserver: null,
@@ -33,6 +35,8 @@ state.target ??= null;
 state.currentPath ??= null;
 state.clientPromise ??= null;
 state.pendingKey ??= null;
+state.pendingPath ??= null;
+state.preNavHandler ??= null;
 state.startObserver ??= null;
 state.stylesheetPromise ??= null;
 state.initFunction ??= null;
@@ -588,6 +592,22 @@ function scheduleWalineMount() {
     // Close the small gap between the first lookup and observer registration.
     if (mountWhenPresent()) observer.disconnect();
   }
+}
+
+// Quartz fires "prenav" before it morphs the current page's DOM. Destroy
+// Waline at this point, rather than waiting until the next page has replaced
+// the mount element. This prevents stale forms, comment lists, observers and
+// late module-import callbacks from leaking into the next page.
+if (!state.preNavHandler) {
+  state.preNavHandler = () => {
+    destroyWaline();
+    state.pendingKey = null;
+    state.pendingPath = null;
+    state.commentPage = 1;
+    state.totalCommentPages = 1;
+    state.commentSort = "latest";
+  };
+  document.addEventListener("prenav", state.preNavHandler);
 }
 
 // The nav event is Quartz's SPA lifecycle hook. Re-arm the one-shot DOM
