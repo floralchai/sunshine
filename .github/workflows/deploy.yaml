@@ -41,6 +41,21 @@ jobs:
       - name: Build Quartz
         run: npm run build
 
+      - name: Package pinned Waline browser assets locally
+        run: |
+          set -euo pipefail
+          WALINE_VERSION="3.16.3"
+          PACK_FILE="$(npm pack --silent "@waline/client@${WALINE_VERSION}" --pack-destination "$RUNNER_TEMP" | tail -n 1)"
+          mkdir -p "$RUNNER_TEMP/waline-package"
+          tar -xzf "$RUNNER_TEMP/$PACK_FILE" -C "$RUNNER_TEMP/waline-package"
+          WALINE_OUTPUT="public/static/waline-client/${WALINE_VERSION}"
+          mkdir -p "$WALINE_OUTPUT"
+          cp "$RUNNER_TEMP/waline-package/package/dist/waline.css" "$WALINE_OUTPUT/waline.css"
+          cp "$RUNNER_TEMP/waline-package/package/dist/waline.js" "$WALINE_OUTPUT/waline.js"
+          test -s "$WALINE_OUTPUT/waline.css"
+          test -s "$WALINE_OUTPUT/waline.js"
+          echo "Packaged Waline ${WALINE_VERSION} CSS and JavaScript for same-origin delivery."
+
       - name: Install Neocities custom 404 page
         run: |
           test -s quartz/static/not_found.html
@@ -62,7 +77,10 @@ jobs:
           grep -q 'class="waline-comments"' public/index.html
           grep -q 'id="waline-comments-mount"' public/index.html
           grep -R -Fq "${WALINE_SERVER_URL%/}" public/static/scripts
-          grep -R -q "https://unpkg.com/@waline/client@v3/dist/waline.js" public/static/scripts
+          grep -R -q "/static/waline-client/3.16.3/waline.js" public/static/scripts
+          grep -R -q "/static/waline-client/3.16.3/waline.css" public/static/scripts
+          test -s public/static/waline-client/3.16.3/waline.js
+          test -s public/static/waline-client/3.16.3/waline.css
           ! grep -qi 'hyvor-talk-comments\|giscus' public/index.html
           test -s public/static/waline-emoji/tf_flower.svg
           grep -R -q --include='*.css' -- '--wiki-red' public
