@@ -482,7 +482,22 @@ function destroyWaline() {
 }
 
 function loadWalineStyles() {
-  if (state.stylesheetPromise) return state.stylesheetPromise;
+  const existing = document.getElementById("tawny-flor-waline-css");
+
+  // Quartz's SPA router replaces ordinary <head> links during navigation.
+  // Keep the stylesheet link persistent, and recover if another script or
+  // navigation ever detached it so the next page cannot render unstyled.
+  if (state.stylesheetPromise && existing?.isConnected) {
+    return state.stylesheetPromise;
+  }
+  if (!existing?.isConnected) {
+    state.stylesheetPromise = null;
+  }
+
+  if (existing?.dataset.loaded === "true" && existing.isConnected) {
+    state.stylesheetPromise = Promise.resolve(true);
+    return state.stylesheetPromise;
+  }
 
   state.stylesheetPromise = new Promise((resolve) => {
     const sources = [
@@ -490,12 +505,6 @@ function loadWalineStyles() {
       "https://cdn.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css",
       "https://unpkg.com/@waline/client@3.16.3/dist/waline.css",
     ];
-
-    const existing = document.getElementById("tawny-flor-waline-css");
-    if (existing?.dataset.loaded === "true" || existing?.sheet) {
-      resolve(true);
-      return;
-    }
 
     let sourceIndex = 0;
     const tryNextSource = () => {
@@ -511,6 +520,8 @@ function loadWalineStyles() {
       link.rel = "stylesheet";
       link.href = sources[sourceIndex++];
       link.dataset.walineStylesheet = "true";
+      // Quartz preserves head elements carrying data-persist across SPA swaps.
+      link.setAttribute("data-persist", "");
 
       let settled = false;
       const finish = (loaded) => {
