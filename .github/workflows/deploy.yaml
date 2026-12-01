@@ -79,8 +79,8 @@ jobs:
 
           # The shared Waline component must be present on every generated
           # Quartz page, not only the homepage. The standalone Neocities
-          # not_found.html is intentionally excluded because Neocities serves
-          # it outside the Quartz page layout.
+          # not_found.html and the standalone 404 fallback are intentionally
+          # excluded because they are error documents, not regular site pages.
           PAGE_COUNT=0
           while IFS= read -r -d '' PAGE_FILE; do
             PAGE_COUNT=$((PAGE_COUNT + 1))
@@ -89,7 +89,7 @@ jobs:
               echo "::error::Waline comment mount missing from $PAGE_FILE"
               exit 1
             fi
-          done < <(find public -type f -name '*.html' ! -path 'public/not_found.html' -print0)
+          done < <(find public -type f -name '*.html' ! -path 'public/not_found.html' ! -path 'public/404.html' -print0)
           test "$PAGE_COUNT" -gt 0
           echo "Verified Waline is rendered on all $PAGE_COUNT generated HTML pages."
 
