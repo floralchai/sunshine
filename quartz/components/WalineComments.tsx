@@ -1,11 +1,16 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 
 const WALINE_SERVER_URL = (process.env.WALINE_SERVER_URL ?? "").trim().replace(/\/+$/, "")
-const WALINE_CLIENT_CSS = "https://unpkg.com/@waline/client@v3/dist/waline.css"
+// Keep the CSS and browser module on the same pinned client release. The
+// deploy workflow copies these files into versioned same-origin static paths.
+const WALINE_CLIENT_VERSION = "3.16.3"
+const WALINE_CLIENT_BASE = `/static/waline-client/${WALINE_CLIENT_VERSION}`
+const WALINE_CLIENT_CSS = `${WALINE_CLIENT_BASE}/waline.css`
+const WALINE_CLIENT_MODULE = `${WALINE_CLIENT_BASE}/waline.js`
 
 const walineClientScript = WALINE_SERVER_URL
   ? `const serverURL = ${JSON.stringify(WALINE_SERVER_URL)};
-const clientModuleURL = "https://unpkg.com/@waline/client@v3/dist/waline.js";
+const clientModuleURL = ${JSON.stringify(WALINE_CLIENT_MODULE)};
 const clientCssURL = ${JSON.stringify(WALINE_CLIENT_CSS)};
 const state = window.__tawnyFlorWaline ?? (window.__tawnyFlorWaline = {
   instance: null,
@@ -480,20 +485,57 @@ function loadWalineStyles() {
   if (state.stylesheetPromise) return state.stylesheetPromise;
 
   state.stylesheetPromise = new Promise((resolve) => {
+    const sources = [
+      clientCssURL,
+      "https://cdn.jsdelivr.net/npm/@waline/client@3.16.3/dist/waline.css",
+      "https://unpkg.com/@waline/client@3.16.3/dist/waline.css",
+    ];
+
     const existing = document.getElementById("tawny-flor-waline-css");
-    if (existing) {
-      resolve();
+    if (existing?.dataset.loaded === "true" || existing?.sheet) {
+      resolve(true);
       return;
     }
 
-    const link = document.createElement("link");
-    link.id = "tawny-flor-waline-css";
-    link.rel = "stylesheet";
-    link.href = clientCssURL;
-    // A CSS CDN failure must not prevent the rest of the page from working.
-    link.onload = () => resolve();
-    link.onerror = () => resolve();
-    document.head.append(link);
+    let sourceIndex = 0;
+    const tryNextSource = () => {
+      if (sourceIndex >= sources.length) {
+        state.stylesheetPromise = null;
+        console.error("[Waline] All stylesheet sources failed to load.");
+        resolve(false);
+        return;
+      }
+
+      const link = document.createElement("link");
+      link.id = "tawny-flor-waline-css";
+      link.rel = "stylesheet";
+      link.href = sources[sourceIndex++];
+      link.dataset.walineStylesheet = "true";
+
+      let settled = false;
+      const finish = (loaded) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timeout);
+        if (loaded) {
+          link.dataset.loaded = "true";
+          resolve(true);
+        } else {
+          link.remove();
+          tryNextSource();
+        }
+      };
+
+      // If the local asset is temporarily unreachable, move to the pinned
+      // jsDelivr/unpkg copies instead of leaving Waline half-styled forever.
+      const timeout = window.setTimeout(() => finish(false), 5000);
+      link.onload = () => finish(true);
+      link.onerror = () => finish(false);
+      document.head.append(link);
+    };
+
+    existing?.remove();
+    tryNextSource();
   });
 
   return state.stylesheetPromise;
@@ -521,9 +563,10 @@ function mountWaline() {
   // Do not show a loading banner: the page renders independently of Waline.
   setWalineStatus(target, "", false);
 
-  // The stylesheet is optional for initialisation. Start it in parallel, but
-  // never let a slow or stalled CSS CDN request block the comment form.
-  void loadWalineStyles();
+  // Load the local, versioned stylesheet and the matching client module in
+  // parallel, but initialise only after styling is ready. This prevents a
+  // flash of raw/unformatted reactions and form controls on page entry.
+  const stylesPromise = loadWalineStyles();
   state.clientPromise ??= import(clientModuleURL)
     .then(({ init }) => init)
     .catch((error) => {
@@ -534,8 +577,11 @@ function mountWaline() {
   state.pendingKey = target;
   state.pendingPath = path;
 
-  state.clientPromise
-    .then((init) => {
+  Promise.all([state.clientPromise, stylesPromise])
+    .then(([init, stylesLoaded]) => {
+      if (!stylesLoaded) {
+        throw new Error("Waline stylesheet could not be loaded from any source.");
+      }
       // Ignore a stale page if another navigation happened while the module loaded.
       if (
         document.getElementById("waline-comments-mount") !== target
