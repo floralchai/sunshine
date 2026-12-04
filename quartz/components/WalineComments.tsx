@@ -878,15 +878,11 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount textarea {
   font-family: "Nunito", "Trebuchet MS", sans-serif;
 }
-.waline-comments #waline-comments-mount .wl-btn,
-.waline-comments #waline-comments-mount .wl-btn.primary {
-  border-radius: 6px;
 }
 .waline-comments #waline-comments-mount .wl-panel {
   margin: 0 !important;
   padding: 1.25rem;
   border: 2px solid #e2d2f3 !important;
-  border-radius: 12px;
   background: linear-gradient(145deg, #faf6ff 0%, #fbf9ff 58%, #f2edff 100%);
 }
 .waline-comments #waline-comments-mount .wl-header {
@@ -897,7 +893,6 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount textarea,
 .waline-comments #waline-comments-mount input {
   border: 2px solid #dfd0f0 !important;
-  border-radius: .5rem !important;
   margin: .35rem 0 .8rem !important;
   background: #fdfaff !important;
   color: #58466d;
@@ -946,7 +941,6 @@ WalineComments.css = `
   outline-offset: 2px;
 }
 .waline-comments #waline-comments-mount .wl-card {
-  border-radius: 10px;
   padding: .75rem;
   background: #fdfaff;
 }
@@ -971,7 +965,6 @@ WalineComments.css = `
   min-width: 2.25rem;
   padding: .4rem .55rem !important;
   border: 1.5px solid #d9c9ed !important;
-  border-radius: .5rem !important;
   background: #f8f3ff !important;
   color: #684c8a !important;
   cursor: pointer;
