@@ -1890,3 +1890,39 @@ body,
     border-radius: 0 !important;
   }
 }
+
+ 
+/* Graph view: keep the graph canvas and its surrounding view transparent,
+   so the right-sidebar rainbow artwork remains visible behind it. */
+#quartz-body .sidebar.right .graph,
+#quartz-body .sidebar.right .graph-outer,
+#quartz-body .sidebar.right .graph-container,
+#quartz-body .sidebar.right .global-graph-outer,
+#quartz-body .sidebar.right .global-graph-container,
+#quartz-body .sidebar.right .graph-view,
+#quartz-body .sidebar.right .graph-view-container,
+#quartz-body .sidebar.right .graph-view-outer,
+#quartz-body .sidebar.right .graph-view-inner,
+#quartz-body .sidebar.right .graph-view svg,
+#quartz-body .sidebar.right .graph-outer svg {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Back-to-top: square corners, subtle lift, and a dotted 2px outline. */
+.back-to-top button {
+  border-radius: 0 !important;
+  border: 2px dotted #9b83bd !important;
+  box-shadow: 0 3px 10px rgba(65, 48, 88, .2),
+              0 1px 3px rgba(65, 48, 88, .12) !important;
+}
+
+.back-to-top button:hover,
+.back-to-top button:active {
+  border-radius: 0 !important;
+  border-style: dotted !important;
+  box-shadow: 0 4px 12px rgba(65, 48, 88, .24),
+              0 1px 4px rgba(65, 48, 88, .14) !important;
+}
