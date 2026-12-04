@@ -1527,3 +1527,42 @@ html {
 .back-to-top button {
   border-radius: .5rem !important;
 }
+
+
+/* Tawny Flor background image: use the supplied artwork unchanged.
+   Keep content panels softly translucent so text remains readable. */
+html,
+body {
+  background-color: #fff !important;
+  background-image: url("/static/images/tawnyflor-rainbow-background.webp") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+
+#quartz-body {
+  background: transparent !important;
+}
+
+#quartz-body > .center {
+  background: rgba(255, 255, 255, 0.88) !important;
+}
+
+#quartz-body > .sidebar.left,
+#quartz-body > .sidebar.right {
+  background-color: rgba(243, 240, 250, 0.94) !important;
+}
+
+/* Avoid fixed-background quirks on mobile while preserving the full image. */
+@media (max-width: 800px) {
+  html,
+  body {
+    background-attachment: scroll !important;
+    background-position: center top !important;
+  }
+
+  #quartz-body > .center {
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+}
