@@ -1115,6 +1115,7 @@ WalineComments.css = `
 }
 .waline-comments #waline-comments-mount .wl-panel {
   border: 1px solid #ded7e5 !important;
+  border-radius: 0 !important;
   padding: .65rem !important;
   background: #fff !important;
 }
