@@ -851,8 +851,7 @@ ul.tags a:hover {
   .page,
   .page > #quartz-body,
   #quartz-body,
-  #quartz-body > .sidebar,
-  #quartz-body > .center,
+    #quartz-body > .center,
   #quartz-body .center,
   #quartz-body .center article,
   #quartz-body .center .page-header {
@@ -869,8 +868,7 @@ ul.tags a:hover {
     padding-inline: .75rem !important;
   }
 
-  #quartz-body > .sidebar.left,
-  #quartz-body > .center,
+    #quartz-body > .center,
   #quartz-body > .sidebar.right {
     align-self: stretch;
     margin-inline: 0 !important;
@@ -1552,7 +1550,6 @@ body {
 #quartz-body > .center,
 #quartz-body > .sidebar,
 #quartz-body > .sidebar.left,
-#quartz-body > .sidebar.right,
 #quartz-body .center,
 #quartz-body .center article,
 #quartz-body .page-header,
