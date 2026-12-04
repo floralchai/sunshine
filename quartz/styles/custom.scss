@@ -1529,40 +1529,38 @@ html {
 }
 
 
-/* Tawny Flor — use the supplied artwork as the actual page background.
-   Keep the image file untouched and remove opaque page panels so it can show. */
+/* Tawny Flor — transparent rainbow artwork behind the existing coloured site panels.
+   Keep the body's white fallback and preserve all panel/background colours. */
 html,
 body {
-  background-color: transparent !important;
-  background-image: none !important;
+  background-color: #fff !important;
+  color: #202122 !important;
 }
 
 body {
   min-height: 100vh;
-  background-color: #fff !important;
-  background-image: url("/static/images/tawnyflor-rainbow-background.webp") !important;
+  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: min(100vw, 100vh) auto !important;
   background-attachment: fixed !important;
 }
 
-/* Quartz's page wrappers and reading columns must not paint over the artwork. */
+/* Restore solid site surfaces: the rainbow belongs to the body, not the panels. */
 .page,
 #quartz-body,
 #quartz-body > .center,
 #quartz-body > .sidebar,
 #quartz-body > .sidebar.left,
 #quartz-body > .sidebar.right,
+#quartz-body .center,
+#quartz-body .center article,
 #quartz-body .page-header,
 #quartz-body .page-footer,
-#quartz-body footer,
-#quartz-body article {
-  background: transparent !important;
-  background-color: transparent !important;
+#quartz-body footer {
+  background-color: #fff !important;
 }
 
-/* Keep the same full image visible on narrow screens without tiling or edits. */
 @media (max-width: 800px) {
   body {
     background-position: center top !important;
