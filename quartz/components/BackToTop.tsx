@@ -8,7 +8,7 @@ const BackToTop: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
         data-back-to-top
         aria-label="Scroll to top"
       >
-        ↑ Back to top
+        Back to top ⤴
       </button>
     </div>
   )
