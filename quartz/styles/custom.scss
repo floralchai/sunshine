@@ -1529,61 +1529,44 @@ html {
 }
 
 
-/* Tawny Flor background artwork.
-   Render it as a dedicated viewport layer above the document canvas but
-   behind Quartz content, so page layout backgrounds cannot hide it. */
-html {
-  background: transparent !important;
+/* Tawny Flor — use the supplied artwork as the actual page background.
+   Keep the image file untouched and remove opaque page panels so it can show. */
+html,
+body {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 body {
-  position: relative !important;
-  isolation: isolate;
   min-height: 100vh;
-  background: transparent !important;
+  background-color: #fff !important;
+  background-image: url("/static/images/tawnyflor-rainbow-background.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: min(100vw, 100vh) auto !important;
+  background-attachment: fixed !important;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: #fff;
-  background-image: url("/static/images/tawnyflor-rainbow-background.webp");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: min(100vw, 100vh) min(100vw, 100vh);
-}
-
+/* Quartz's page wrappers and reading columns must not paint over the artwork. */
 .page,
-#quartz-body {
-  position: relative !important;
-  z-index: 1;
-  background: transparent !important;
-}
-
-#quartz-body > .center {
-  background: rgba(255, 255, 255, 0.52) !important;
-}
-
+#quartz-body,
+#quartz-body > .center,
+#quartz-body > .sidebar,
 #quartz-body > .sidebar.left,
-#quartz-body > .sidebar.right {
-  background-color: rgba(243, 240, 250, 0.68) !important;
+#quartz-body > .sidebar.right,
+#quartz-body .page-header,
+#quartz-body .page-footer,
+#quartz-body footer,
+#quartz-body article {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
+/* Keep the same full image visible on narrow screens without tiling or edits. */
 @media (max-width: 800px) {
-  body::before {
-    background-position: center top;
-    background-size: 100vw 100vw;
-  }
-
-  #quartz-body > .center {
-    background: rgba(255, 255, 255, 0.58) !important;
-  }
-
-  #quartz-body > .sidebar.left,
-  #quartz-body > .sidebar.right {
-    background-color: rgba(243, 240, 250, 0.72) !important;
+  body {
+    background-position: center top !important;
+    background-size: 100vw auto !important;
+    background-attachment: scroll !important;
   }
 }
