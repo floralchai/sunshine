@@ -1565,3 +1565,97 @@ body {
     background-attachment: scroll !important;
   }
 }
+
+
+/* ==========================================================
+   FINAL TAWNYFLOR BACKGROUND + LEFT SIDEBAR FIX
+   The rainbow is embedded inside the SVG so it renders as a
+   CSS background without trying to fetch a nested external file.
+   Panels keep their own colour; the page shell is softly tinted.
+   ========================================================== */
+html,
+body {
+  background-color: #fff !important;
+  color: #202122 !important;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261204-3") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: 100vw auto !important;
+  background-attachment: fixed !important;
+}
+
+/* A lightly tinted page shell keeps its colour while letting the
+   body rainbow remain visible through the surrounding page canvas. */
+.page {
+  background-color: rgba(255, 249, 253, 0.70) !important;
+}
+
+#quartz-body {
+  background-color: rgba(255, 249, 253, 0.42) !important;
+}
+
+/* Keep the actual reading surfaces, header and footer solid. */
+#quartz-body > .center,
+#quartz-body .center,
+#quartz-body .center article,
+#quartz-body .page-header,
+#quartz-body .page-footer,
+#quartz-body footer,
+#quartz-body > .sidebar.right {
+  background-color: #fff !important;
+}
+
+/* Re-apply lavender AFTER the older white-surface rule that was
+   overriding the left sidebar. */
+#quartz-body > .sidebar.left,
+#quartz-body .sidebar.left {
+  background-color: #f2e9fb !important;
+  background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
+  border: 1px solid #d8c4ed !important;
+  color: #514477 !important;
+  box-shadow: none !important;
+}
+
+#quartz-body > .sidebar.left a,
+#quartz-body .sidebar.left a {
+  color: #6b5595 !important;
+}
+
+#quartz-body > .sidebar.left .explorer,
+#quartz-body > .sidebar.left .search,
+#quartz-body > .sidebar.left .graph,
+#quartz-body > .sidebar.left .portfolio-sidebar-nav,
+#quartz-body .sidebar.left .explorer,
+#quartz-body .sidebar.left .search,
+#quartz-body .sidebar.left .graph,
+#quartz-body .sidebar.left .portfolio-sidebar-nav {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  border-color: #ddcbed !important;
+}
+
+/* Phones use normal page scrolling rather than a fixed background. */
+@media (max-width: 800px) {
+  body {
+    background-position: center top !important;
+    background-size: 100vw auto !important;
+    background-attachment: scroll !important;
+  }
+
+  .page {
+    background-color: rgba(255, 249, 253, 0.68) !important;
+  }
+
+  #quartz-body {
+    background-color: rgba(255, 249, 253, 0.38) !important;
+  }
+
+  #quartz-body > .sidebar.left,
+  #quartz-body .sidebar.left {
+    background-color: #f2e9fb !important;
+    background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
+  }
+}
