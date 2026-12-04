@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="736" viewBox="0 0 736 736">
+  <title>Original Tawny Flor rainbow artwork with transparent white background</title>
+  <defs>
+    <filter id="remove-white" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        -3.333333 -3.333333 -3.333333 0 10"/>
+    </filter>
+  </defs>
+  <image href="/static/images/tawnyflor-rainbow-background.webp"
+         x="0" y="0" width="736" height="736"
+         preserveAspectRatio="none" filter="url(#remove-white)"/>
+</svg>
