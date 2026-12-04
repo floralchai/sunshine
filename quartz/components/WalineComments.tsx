@@ -1160,7 +1160,6 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.primary {
   border: 1px solid #d9c9eb !important;
-  border-radius: 8px !important;
   background: #fff0f5 !important;
   color: #806493 !important;
   font-family: Georgia, "Times New Roman", serif !important;
