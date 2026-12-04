@@ -1242,33 +1242,42 @@ WalineComments.css = `
   }
 }
 
-/* Square-corner Waline interface. The only rounded elements are
-   visitor profile/avatar icons, which remain circular. */
-.waline-comments .waline-feeling-prompt,
-.waline-comments .waline-feeling-chip,
+
+/* FINAL WALINE SHAPE OVERRIDE:
+   Absolutely every part of the comments section is square-cornered,
+   including profile/avatar images. No circular avatar exception. */
+.waline-comments,
+.waline-comments *,
+.waline-comments *::before,
+.waline-comments *::after,
+.waline-comments #waline-comments-mount,
 .waline-comments #waline-comments-mount *,
 .waline-comments #waline-comments-mount *::before,
-.waline-comments #waline-comments-mount *::after {
+.waline-comments #waline-comments-mount *::after,
+.waline-comments .waline-feeling-prompt,
+.waline-comments .waline-feeling-chip {
   border-radius: 0 !important;
 }
 
 .waline-comments #waline-comments-mount {
-  --waline-avatar-radius: 50%;
+  --waline-avatar-radius: 0px;
 }
 
+/* Keep profile icons square and avoid clipping/circular masks. */
 .waline-comments #waline-comments-mount .wl-avatar,
 .waline-comments #waline-comments-mount img.wl-avatar,
 .waline-comments #waline-comments-mount .wl-avatar img,
+.waline-comments #waline-comments-mount .wl-user,
 .waline-comments #waline-comments-mount .wl-user img {
-  border-radius: 50% !important;
-  overflow: hidden;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  clip-path: none !important;
 }
 
-/* The avatar artwork itself stays contained and circular. */
 .waline-comments #waline-comments-mount img.wl-avatar,
 .waline-comments #waline-comments-mount .wl-avatar img,
 .waline-comments #waline-comments-mount .wl-user img {
-  object-fit: cover;
+  object-fit: contain !important;
 }
 `
 
