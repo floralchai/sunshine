@@ -32,6 +32,7 @@ jobs:
 
       - name: Verify homepage, single header, pastel theme, and comment widget
         run: |
+          set -euo pipefail
           test -s public/index.html
           grep -q "Welcome to Tawny Flor" public/index.html
           test "$(grep -o 'class="site-header-banner"' public/index.html | wc -l)" -eq 1
@@ -39,7 +40,12 @@ jobs:
           grep -q 'class="waline-comments"' public/index.html
           grep -q 'id="waline-comments-mount"' public/index.html
           grep -R -Fq "${WALINE_SERVER_URL%/}" public/static/scripts
-          grep -R -q "https://unpkg.com/@waline/client@v3/dist/waline.js" public/static/scripts
+
+          # Waline is now loaded from pinned, same-origin assets rather than
+          # the old unpkg URL. Verify the generated loader references both.
+          grep -R -q "/static/waline-client/3.16.3/waline.js" public/static/scripts
+          grep -R -q "/static/waline-client/3.16.3/waline.css" public/static/scripts
+
           ! grep -qi 'hyvor-talk-comments\|giscus' public/index.html
           test -s public/static/waline-emoji/tf_flower.svg
           grep -R -q --include='*.css' -- '--wiki-red' public
