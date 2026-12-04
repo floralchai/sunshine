@@ -817,7 +817,6 @@ WalineComments.css = `
   gap: .8rem;
   padding: 1rem 1.1rem;
   border: 1px dashed #d7a8e8;
-  border-radius: 8px;
   background: linear-gradient(110deg, #fff8fb, #f4edff, #f1eaff);
   color: #634b83;
 }
@@ -1197,7 +1196,6 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-card {
   border-color: #e8deed !important;
   background: #fff !important;
-  border-radius: .5rem !important;
   padding: .75rem !important; 
 }
 .waline-comments #waline-comments-mount .wl-quote > .wl-card-item > .wl-card {
