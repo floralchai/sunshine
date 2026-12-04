@@ -1241,6 +1241,35 @@ WalineComments.css = `
     --waline-avatar-size: 2.7rem;
   }
 }
+
+/* Square-corner Waline interface. The only rounded elements are
+   visitor profile/avatar icons, which remain circular. */
+.waline-comments .waline-feeling-prompt,
+.waline-comments .waline-feeling-chip,
+.waline-comments #waline-comments-mount *,
+.waline-comments #waline-comments-mount *::before,
+.waline-comments #waline-comments-mount *::after {
+  border-radius: 0 !important;
+}
+
+.waline-comments #waline-comments-mount {
+  --waline-avatar-radius: 50%;
+}
+
+.waline-comments #waline-comments-mount .wl-avatar,
+.waline-comments #waline-comments-mount img.wl-avatar,
+.waline-comments #waline-comments-mount .wl-avatar img,
+.waline-comments #waline-comments-mount .wl-user img {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+/* The avatar artwork itself stays contained and circular. */
+.waline-comments #waline-comments-mount img.wl-avatar,
+.waline-comments #waline-comments-mount .wl-avatar img,
+.waline-comments #waline-comments-mount .wl-user img {
+  object-fit: cover;
+}
 `
 
 WalineComments.afterDOMLoaded = walineClientScript
