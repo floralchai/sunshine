@@ -1529,16 +1529,34 @@ html {
 }
 
 
-/* Tawny Flor background image: use the supplied artwork unchanged.
-   Keep content panels softly translucent so text remains readable. */
-html,
+/* Tawny Flor background image.
+   Keep the supplied artwork unchanged and place it behind the complete page.
+   Use contain so the original square artwork is not cropped on tall screens. */
+html {
+  background: #fff !important;
+}
+
 body {
-  background-color: #fff !important;
-  background-image: url("/static/images/tawnyflor-rainbow-background.webp") !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  background-attachment: fixed !important;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #fff;
+  background-image: url("/static/images/tawnyflor-rainbow-background.webp");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: min(100vw, 100vh) min(100vw, 100vh);
+}
+
+.page {
+  background: transparent !important;
 }
 
 #quartz-body {
@@ -1546,23 +1564,23 @@ body {
 }
 
 #quartz-body > .center {
-  background: rgba(255, 255, 255, 0.88) !important;
+  background: rgba(255, 255, 255, 0.84) !important;
 }
 
 #quartz-body > .sidebar.left,
 #quartz-body > .sidebar.right {
-  background-color: rgba(243, 240, 250, 0.94) !important;
+  background-color: rgba(243, 240, 250, 0.90) !important;
 }
 
-/* Avoid fixed-background quirks on mobile while preserving the full image. */
 @media (max-width: 800px) {
-  html,
-  body {
-    background-attachment: scroll !important;
-    background-position: center top !important;
+  body::before {
+    position: absolute;
+    position: fixed;
+    background-position: center top;
+    background-size: min(100vw, 100vh) min(100vw, 100vh);
   }
 
   #quartz-body > .center {
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
   }
 }
