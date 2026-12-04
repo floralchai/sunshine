@@ -1568,10 +1568,9 @@ body {
 
 
 /* ==========================================================
-   FINAL TAWNYFLOR BACKGROUND + LEFT SIDEBAR FIX
-   The rainbow is embedded inside the SVG so it renders as a
-   CSS background without trying to fetch a nested external file.
-   Panels keep their own colour; the page shell is softly tinted.
+   FINAL TAWNYFLOR WHITE CANVAS + PASTEL SIDEBAR
+   Keep the body rainbow as a transparent decorative layer.
+   Use clean white for the page and layout backgrounds.
    ========================================================== */
 html,
 body {
@@ -1581,24 +1580,20 @@ body {
 
 body {
   min-height: 100vh;
-  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261204-3") !important;
+  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261204-4") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100vw auto !important;
   background-attachment: fixed !important;
 }
 
-/* A lightly tinted page shell keeps its colour while letting the
-   body rainbow remain visible through the surrounding page canvas. */
-.page {
-  background-color: rgba(255, 249, 253, 0.70) !important;
-}
-
+/* Clean white canvas: no pink tint or grey cast. */
+.page,
 #quartz-body {
-  background-color: rgba(255, 249, 253, 0.42) !important;
+  background-color: #fff !important;
 }
 
-/* Keep the actual reading surfaces, header and footer solid. */
+/* Keep reading surfaces and right-side panels white. */
 #quartz-body > .center,
 #quartz-body .center,
 #quartz-body .center article,
@@ -1609,8 +1604,7 @@ body {
   background-color: #fff !important;
 }
 
-/* Re-apply lavender AFTER the older white-surface rule that was
-   overriding the left sidebar. */
+/* The left sidebar is the intentional lavender accent. */
 #quartz-body > .sidebar.left,
 #quartz-body .sidebar.left {
   background-color: #f2e9fb !important;
@@ -1633,7 +1627,7 @@ body {
 #quartz-body .sidebar.left .search,
 #quartz-body .sidebar.left .graph,
 #quartz-body .sidebar.left .portfolio-sidebar-nav {
-  background-color: rgba(255, 255, 255, 0.90) !important;
+  background-color: #fff !important;
   border-color: #ddcbed !important;
 }
 
@@ -1645,12 +1639,9 @@ body {
     background-attachment: scroll !important;
   }
 
-  .page {
-    background-color: rgba(255, 249, 253, 0.68) !important;
-  }
-
+  .page,
   #quartz-body {
-    background-color: rgba(255, 249, 253, 0.38) !important;
+    background-color: #fff !important;
   }
 
   #quartz-body > .sidebar.left,
