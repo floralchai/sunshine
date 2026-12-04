@@ -1702,3 +1702,99 @@ body,
     background-position: center top !important;
   }
 }
+
+
+/* ==========================================================
+   TAWNYFLOR NAVIGATION + TRANSPARENT RAINBOW RIGHT SIDEBAR
+   Match the top navigation to the pastel lavender left sidebar.
+   Show the rainbow behind the right sidebar's Graph, TOC and
+   Backlinks content, while keeping text readable.
+   ========================================================== */
+
+/* Main navigation: same pastel lavender family as the left sidebar. */
+.portfolio-top-nav {
+  background-color: #f2e9fb !important;
+  background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
+  border: 1px solid #d8c4ed !important;
+  border-radius: 10px !important;
+  padding: .5rem .6rem !important;
+  gap: .4rem !important;
+}
+
+.portfolio-top-nav a,
+.portfolio-top-nav a:nth-child(n) {
+  color: #6b5595 !important;
+  background-color: rgba(255, 255, 255, .88) !important;
+  border: 1px solid #ddcbed !important;
+  border-bottom: 1px solid #ddcbed !important;
+  border-radius: 8px !important;
+  padding: .5rem .8rem !important;
+  text-decoration: none !important;
+}
+
+.portfolio-top-nav a:hover,
+.portfolio-top-nav a:focus-visible {
+  color: #514477 !important;
+  background-color: #e7def5 !important;
+  border-color: #c5a5dc !important;
+}
+
+/* The right sidebar carries the rainbow artwork, not the body. */
+#quartz-body > .sidebar.right,
+#quartz-body .sidebar.right {
+  background-color: #fff !important;
+  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261204-6") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-attachment: scroll !important;
+  border-color: #d8c4ed !important;
+}
+
+/* Let the image show behind every right-sidebar component. */
+#quartz-body > .sidebar.right > .graph,
+#quartz-body > .sidebar.right > .toc,
+#quartz-body > .sidebar.right > .backlinks,
+#quartz-body .sidebar.right .graph,
+#quartz-body .sidebar.right .graph-outer,
+#quartz-body .sidebar.right .graph-container,
+#quartz-body .sidebar.right .global-graph-outer,
+#quartz-body .sidebar.right .global-graph-container,
+#quartz-body .sidebar.right .toc,
+#quartz-body .sidebar.right .toc-content,
+#quartz-body .sidebar.right .backlinks,
+#quartz-body .sidebar.right .backlinks ul {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep sidebar headings and links legible over the soft rainbow. */
+#quartz-body .sidebar.right h3,
+#quartz-body .sidebar.right .toc-header {
+  color: #514477 !important;
+}
+
+#quartz-body .sidebar.right a {
+  color: #5d4a82 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .85);
+}
+
+#quartz-body .sidebar.right a:hover,
+#quartz-body .sidebar.right a:focus-visible {
+  color: #8a5eae !important;
+}
+
+/* Mobile: right sidebar moves below the article and keeps the same look. */
+@media (max-width: 800px) {
+  #quartz-body > .sidebar.right,
+  #quartz-body .sidebar.right {
+    background-size: cover !important;
+    background-position: center top !important;
+  }
+
+  .portfolio-top-nav {
+    background-color: #f2e9fb !important;
+    background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
+  }
+}
