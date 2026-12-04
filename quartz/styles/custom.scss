@@ -1798,3 +1798,95 @@ body,
     background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
   }
 }
+
+
+/* ==========================================================
+   MAIN NAVIGATION: SEVEN-COLOUR RAINBOW UNDERLINES
+   Keep the lavender sidebar-matched bar, with square corners.
+   ========================================================== */
+.portfolio-top-nav {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: .4rem !important;
+  padding: .5rem .6rem !important;
+  background: #f2e9fb !important;
+  border: 1px solid #d8c4ed !important;
+  border-radius: 0 !important;
+}
+
+.portfolio-top-nav a,
+.portfolio-top-nav a:nth-child(n) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 2.5rem;
+  padding: .5rem .8rem !important;
+  color: #6b5595 !important;
+  background-color: #fff !important;
+  background-image: linear-gradient(
+    90deg,
+    #f3a0aa 0%,
+    #f3a0aa 14.28%,
+    #f4bd87 14.28%,
+    #f4bd87 28.56%,
+    #f4df83 28.56%,
+    #f4df83 42.84%,
+    #a8cf9d 42.84%,
+    #a8cf9d 57.12%,
+    #91c9df 57.12%,
+    #91c9df 71.4%,
+    #a5a0dc 71.4%,
+    #a5a0dc 85.68%,
+    #c49bd5 85.68%,
+    #c49bd5 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-position: left bottom !important;
+  background-size: 100% 4px !important;
+  border: 1px solid #ddcbed !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.portfolio-top-nav a:hover,
+.portfolio-top-nav a:focus-visible {
+  color: #514477 !important;
+  background-color: #fbf8ff !important;
+  background-image: linear-gradient(
+    90deg,
+    #f3a0aa 0%,
+    #f3a0aa 14.28%,
+    #f4bd87 14.28%,
+    #f4bd87 28.56%,
+    #f4df83 28.56%,
+    #f4df83 42.84%,
+    #a8cf9d 42.84%,
+    #a8cf9d 57.12%,
+    #91c9df 57.12%,
+    #91c9df 71.4%,
+    #a5a0dc 71.4%,
+    #a5a0dc 85.68%,
+    #c49bd5 85.68%,
+    #c49bd5 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-position: left bottom !important;
+  background-size: 100% 5px !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 800px) {
+  .portfolio-top-nav {
+    border-radius: 0 !important;
+  }
+
+  .portfolio-top-nav a,
+  .portfolio-top-nav a:nth-child(n) {
+    flex: 0 0 auto;
+    border-radius: 0 !important;
+  }
+}
