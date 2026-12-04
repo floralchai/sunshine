@@ -1529,16 +1529,17 @@ html {
 }
 
 
-/* Tawny Flor background image.
-   Keep the supplied artwork unchanged and place it behind the complete page.
-   Use contain so the original square artwork is not cropped on tall screens. */
+/* Tawny Flor background artwork.
+   Render it as a dedicated viewport layer above the document canvas but
+   behind Quartz content, so page layout backgrounds cannot hide it. */
 html {
-  background: #fff !important;
+  background: transparent !important;
 }
 
 body {
-  position: relative;
+  position: relative !important;
   isolation: isolate;
+  min-height: 100vh;
   background: transparent !important;
 }
 
@@ -1546,7 +1547,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #fff;
   background-image: url("/static/images/tawnyflor-rainbow-background.webp");
@@ -1555,32 +1556,34 @@ body::before {
   background-size: min(100vw, 100vh) min(100vw, 100vh);
 }
 
-.page {
-  background: transparent !important;
-}
-
+.page,
 #quartz-body {
+  position: relative !important;
+  z-index: 1;
   background: transparent !important;
 }
 
 #quartz-body > .center {
-  background: rgba(255, 255, 255, 0.84) !important;
+  background: rgba(255, 255, 255, 0.52) !important;
 }
 
 #quartz-body > .sidebar.left,
 #quartz-body > .sidebar.right {
-  background-color: rgba(243, 240, 250, 0.90) !important;
+  background-color: rgba(243, 240, 250, 0.68) !important;
 }
 
 @media (max-width: 800px) {
   body::before {
-    position: absolute;
-    position: fixed;
     background-position: center top;
-    background-size: min(100vw, 100vh) min(100vw, 100vh);
+    background-size: 100vw 100vw;
   }
 
   #quartz-body > .center {
-    background: rgba(255, 255, 255, 0.88) !important;
+    background: rgba(255, 255, 255, 0.58) !important;
+  }
+
+  #quartz-body > .sidebar.left,
+  #quartz-body > .sidebar.right {
+    background-color: rgba(243, 240, 250, 0.72) !important;
   }
 }

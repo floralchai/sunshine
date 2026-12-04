@@ -110,6 +110,7 @@ jobs:
           test -s public/static/waline-client/3.16.3/waline.css
           ! grep -qi 'hyvor-talk-comments\|giscus' public/index.html
           test -s public/static/images/tawnyflor-rainbow-background.webp
+          echo "Verified the original rainbow background image is present in the deploy output."
           test -s public/static/waline-emoji/tf_flower.svg
           grep -R -q --include='*.css' -- '--wiki-red' public
 
