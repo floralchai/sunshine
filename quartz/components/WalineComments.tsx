@@ -740,7 +740,6 @@ WalineComments.css = `
   margin: 1rem 0 1.15rem;
   padding: 1rem 1.1rem;
   border: 2px solid transparent;
-  border-radius: 14px;
   background:
     linear-gradient(120deg, #fff8fb 0%, #fff9f0 17%, #fbfff2 34%, #f1fffb 51%, #f2f7ff 68%, #f8f2ff 84%, #fff4fb 100%) padding-box,
     linear-gradient(90deg, #f3b8c9, #f7d2a7, #f4e7a6, #c8e7bd, #b9e2e5, #c6c5f1, #e1c1ec) border-box;
