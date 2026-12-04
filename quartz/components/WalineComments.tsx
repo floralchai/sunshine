@@ -876,7 +876,6 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount textarea {
   font-family: "Nunito", "Trebuchet MS", sans-serif;
 }
-}
 .waline-comments #waline-comments-mount .wl-panel {
   margin: 0 !important;
   padding: 1.25rem;
