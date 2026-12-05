@@ -2392,112 +2392,73 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
   }
 }
 
-/* Keep each plugin icon as a single filled shape.
-   Remove the added SVG strokes, filters and text effects that created a
-   doubled/outlined appearance. */
-#quartz-body .sidebar.right .graph .global-graph-icon {
-  color: #000 !important;
-  opacity: 1 !important;
-  filter: none !important;
-  text-shadow: none !important;
-  -webkit-text-stroke: 0 !important;
-}
-
-#quartz-body .sidebar.right .graph .global-graph-icon svg,
-#quartz-body .sidebar.right .graph .global-graph-icon svg path {
-  color: #000 !important;
-  fill: #000 !important;
-  stroke: none !important;
-  filter: none !important;
-  text-shadow: none !important;
-}
-
+/* Plugin toolbar icons: matching, high-contrast controls.
+   Keep one clean black SVG inside a soft white button surface. */
 #quartz-body .sidebar.left .readermode,
-#quartz-body .sidebar.left .readermode .readerIcon,
-#quartz-body .sidebar.left .readermode .readerIcon * {
-  filter: none !important;
-  text-shadow: none !important;
-  -webkit-text-stroke: 0 !important;
-}
-
-#quartz-body .sidebar.left .readermode .readerIcon,
-#quartz-body .sidebar.left .readermode .readerIcon * {
-  stroke: none !important;
-}
-
-/* FINAL: show each plugin control as one clearly visible black icon.
-   Use a solid fill, with no outline, duplicate pseudo-element or filter. */
-#quartz-body .sidebar.left .readermode {
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon {
+  box-sizing: border-box !important;
   display: inline-flex !important;
-  visibility: visible !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 6px !important;
+  margin: 0.3rem !important;
+  border: 1px solid #cbb9df !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  fill: #000000 !important;
   opacity: 1 !important;
-  color: #000 !important;
-  fill: #000 !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: 0 1px 3px rgba(54, 38, 76, 0.16) !important;
   filter: none !important;
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
+  line-height: 1 !important;
+}
+
+#quartz-body .sidebar.left .readermode:hover,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon:hover {
+  background: #f2ebfa !important;
+  border-color: #9e83bf !important;
+}
+
+#quartz-body .sidebar.left .readermode:focus-visible,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon:focus-visible {
+  outline: 2px solid #8b6bb1 !important;
+  outline-offset: 2px !important;
 }
 
 #quartz-body .sidebar.left .readermode::before,
-#quartz-body .sidebar.left .readermode::after {
+#quartz-body .sidebar.left .readermode::after,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon::before,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon::after {
   content: none !important;
   display: none !important;
 }
 
-#quartz-body .sidebar.left .readermode svg.readerIcon {
+#quartz-body .sidebar.left .readermode svg.readerIcon,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon svg {
+  position: static !important;
   display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: #000 !important;
-  fill: #000 !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  margin: 0 !important;
+  color: #000000 !important;
+  fill: #000000 !important;
   stroke: none !important;
+  opacity: 1 !important;
   filter: none !important;
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
 }
 
-#quartz-body .sidebar.left .readermode svg.readerIcon path {
-  fill: #000 !important;
-  stroke: none !important;
-}
-
-#quartz-body .sidebar.right .graph .global-graph-icon {
-  display: inline-flex !important;
-  visibility: visible !important;
-  align-items: center !important;
-  justify-content: center !important;
-  opacity: 1 !important;
-  color: #000 !important;
-  fill: #000 !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  filter: none !important;
-  text-shadow: none !important;
-  -webkit-text-stroke: 0 !important;
-}
-
-#quartz-body .sidebar.right .graph .global-graph-icon::before,
-#quartz-body .sidebar.right .graph .global-graph-icon::after {
-  content: none !important;
-  display: none !important;
-}
-
-#quartz-body .sidebar.right .graph .global-graph-icon svg {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: #000 !important;
-  fill: #000 !important;
-  stroke: none !important;
-  filter: none !important;
-  text-shadow: none !important;
-}
-
-#quartz-body .sidebar.right .graph .global-graph-icon svg path {
-  fill: #000 !important;
+#quartz-body .sidebar.left .readermode svg.readerIcon path,
+#quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon svg path {
+  fill: #000000 !important;
   stroke: none !important;
 }
