@@ -2424,3 +2424,40 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
 #quartz-body .sidebar.left .readermode .readerIcon * {
   stroke: none !important;
 }
+
+/* FINAL: one crisp black glyph per control.
+   The icons are SVG fills, not layered text: remove SVG strokes, filters,
+   pseudo-elements and decorative shadows that can make either glyph look doubled. */
+#quartz-body .sidebar.left .readermode,
+#quartz-body .sidebar.right .graph .global-graph-icon {
+  color: #000 !important;
+  fill: #000 !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+#quartz-body .sidebar.left .readermode::before,
+#quartz-body .sidebar.left .readermode::after,
+#quartz-body .sidebar.right .graph .global-graph-icon::before,
+#quartz-body .sidebar.right .graph .global-graph-icon::after {
+  content: none !important;
+  display: none !important;
+}
+
+#quartz-body .sidebar.left .readermode svg.readerIcon,
+#quartz-body .sidebar.left .readermode svg.readerIcon *,
+#quartz-body .sidebar.right .graph .global-graph-icon svg,
+#quartz-body .sidebar.right .graph .global-graph-icon svg * {
+  color: #000 !important;
+  fill: #000 !important;
+  stroke: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
