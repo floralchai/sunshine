@@ -30,6 +30,34 @@ interface RenderComponents {
 }
 
 const headerRegex = new RegExp(/h[1-6]/)
+
+const singleReaderGlyph = \`<svg class="readerIcon" data-tawnyflor-single-glyph="reader" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.5v13.5M3.5 5.25c3.3-1.1 6.2-.6 8.5 1.5 2.3-2.1 5.2-2.6 8.5-1.5v14c-3.3-1.1-6.2-.6-8.5 1.5-2.3-2.1-5.2-2.6-8.5-1.5z"/></svg>\`
+
+const singleGraphGlyph = \`<svg data-tawnyflor-single-glyph="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7.5v3.7M10.1 12.6l-3.2 3.2M13.9 12.6l3.2 3.2"/><circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>\`
+
+function replaceControlButton(
+  html: string,
+  className: string,
+  label: string,
+  svg: string,
+): string {
+  let found = false
+  return html.replace(/<button\b([^>]*)>[\s\S]*?<\/button>/g, (button, attrs: string) => {
+    const classMatch = attrs.match(/\bclass="([^"]*)"/)
+    const classes = classMatch?.[1].split(/\s+/) ?? []
+    if (!classes.includes(className)) return button
+    if (found) return ""
+    found = true
+
+    const cleanAttrs = attrs
+      .replace(/\s+type="[^"]*"/g, "")
+      .replace(/\s+aria-label="[^"]*"/g, "")
+      .replace(/\s+title="[^"]*"/g, "")
+
+    return \`<button\${cleanAttrs} type="button" aria-label="\${label}" title="\${label}">\${svg}</button>\`
+  })
+}
+
 export function pageResources(
   baseDir: FullSlug | RelativeURL,
   staticResources: StaticResources,
@@ -372,5 +400,11 @@ export function renderPage(
     </html>
   )
 
-  return "<!DOCTYPE html>\n" + render(doc)
+    // Replace plugin button contents in server-rendered HTML. This guarantees
+  // one simple SVG for each control before any browser JavaScript executes.
+  let html = render(doc)
+  html = replaceControlButton(html, "readermode", "Reader mode", singleReaderGlyph)
+  html = replaceControlButton(html, "global-graph-icon", "Global Graph", singleGraphGlyph)
+
+  return "<!DOCTYPE html>\n" + html
 }
