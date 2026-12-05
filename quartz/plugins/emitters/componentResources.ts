@@ -82,6 +82,120 @@ async function joinScripts(scripts: string[]): Promise<string> {
 }
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
+  // One site-wide guard for responsive layouts that may leave duplicate plugin
+  // controls in the DOM. This belongs in the global resource bundle (not the
+  // Header component) so it is guaranteed to run on every generated page.
+  componentResources.afterDOMLoaded.push(`
+    (() => {
+      if (window.__tawnyFlorControlDedupeInstalled) return;
+      window.__tawnyFlorControlDedupeInstalled = true;
+
+      const marker = "data-tawny-responsive-duplicate";
+
+      const isVisible = (element) => {
+        const style = window.getComputedStyle(element);
+        return style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          element.getClientRects().length > 0;
+      };
+
+      const dedupe = (selector, preferred) => {
+        const elements = Array.from(document.querySelectorAll(selector));
+
+        // Restore elements hidden by the previous viewport pass before deciding
+        // which responsive instance should be active now.
+        elements.forEach((element) => {
+          if (element.hasAttribute(marker)) {
+            element.style.removeProperty("display");
+            element.removeAttribute(marker);
+            element.removeAttribute("aria-hidden");
+            element.removeAttribute("tabindex");
+          }
+          if (element.dataset.responsiveDuplicate === "true") {
+            element.style.removeProperty("display");
+            delete element.dataset.responsiveDuplicate;
+            element.removeAttribute("aria-hidden");
+            element.removeAttribute("tabindex");
+          }
+          if (element.dataset.readerModeDuplicate === "true") {
+            element.style.removeProperty("display");
+            delete element.dataset.readerModeDuplicate;
+            element.removeAttribute("aria-hidden");
+            element.removeAttribute("tabindex");
+          }
+        });
+
+        const visible = elements.filter(isVisible);
+        const keep =
+          visible.find(preferred) ??
+          visible[0] ??
+          elements.find(preferred) ??
+          elements[0];
+
+        elements.forEach((element) => {
+          if (element === keep) return;
+          element.style.setProperty("display", "none", "important");
+          element.setAttribute(marker, "true");
+          element.setAttribute("aria-hidden", "true");
+          element.setAttribute("tabindex", "-1");
+        });
+
+        return keep;
+      };
+
+      const cleanGraphCanvas = (graph) => {
+        if (!graph) return;
+        const containers = Array.from(graph.querySelectorAll(".graph-container"));
+        const visibleContainers = containers.filter(isVisible);
+        const keepContainer = visibleContainers[0] ?? containers[0];
+
+        containers.forEach((container) => {
+          if (container !== keepContainer) {
+            container.style.setProperty("display", "none", "important");
+            container.setAttribute(marker, "true");
+            container.setAttribute("aria-hidden", "true");
+          }
+          const canvases = Array.from(container.querySelectorAll(":scope > canvas"));
+          // PixiJS should leave one canvas in each active graph container.
+          // Remove any extra canvases left by overlapping responsive renders.
+          canvases.slice(1).forEach((canvas) => canvas.remove());
+        });
+      };
+
+      let queued = false;
+      const run = () => {
+        if (queued) return;
+        queued = true;
+        window.requestAnimationFrame(() => {
+          queued = false;
+
+          const graph = dedupe("#quartz-body .graph", (element) =>
+            Boolean(element.closest("#quartz-body .sidebar.right"))
+          );
+          cleanGraphCanvas(graph);
+
+          const readerButton = dedupe(".readermode", (element) =>
+            Boolean(element.closest("#quartz-body .sidebar.left"))
+          );
+          if (readerButton) {
+            const icons = readerButton.querySelectorAll("svg.readerIcon");
+            icons.forEach((icon, index) => {
+              if (index > 0) icon.remove();
+            });
+          }
+        });
+      };
+
+      run();
+      window.addEventListener("resize", run, { passive: true });
+      window.addEventListener("pageshow", run);
+      document.addEventListener("nav", run);
+      document.addEventListener("render", run);
+      const observer = new MutationObserver(run);
+      observer.observe(document.body, { childList: true, subtree: true });
+    })();
+  `);
+
   const cfg = ctx.cfg.configuration
 
   // popovers
