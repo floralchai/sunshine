@@ -82,64 +82,99 @@ async function joinScripts(scripts: string[]): Promise<string> {
 }
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
-  // Keep plugin controls semantically accessible without changing their
-  // original SVG geometry or styling. The SVG is decorative; each button
-  // supplies the single accessible name and a native tooltip.
+  // Keep exactly one Reader Mode control and one Global Graph control in the
+  // rendered page. The upstream plugins each render a single SVG; duplicate
+  // component instances can otherwise leave repeated controls in responsive
+  // layouts or after SPA navigation. Preserve the original SVG paths/styles.
   componentResources.afterDOMLoaded.push(`
     (() => {
-      const normalizeButton = (selector, label) => {
-        document.querySelectorAll(selector).forEach((button) => {
-          if (button.getAttribute("type") !== "button") {
-            button.setAttribute("type", "button");
-          }
-          if (button.getAttribute("aria-label") !== label) {
-            button.setAttribute("aria-label", label);
-          }
-          if (button.getAttribute("title") !== label) {
-            button.setAttribute("title", label);
-          }
+      if (window.__tawnyFlorSingleControlsInstalled) return;
+      window.__tawnyFlorSingleControlsInstalled = true;
 
-          button.querySelectorAll("svg").forEach((svg) => {
-            if (svg.getAttribute("aria-hidden") !== "true") {
-              svg.setAttribute("aria-hidden", "true");
-            }
-            if (svg.getAttribute("focusable") !== "false") {
-              svg.setAttribute("focusable", "false");
-            }
-            if (svg.hasAttribute("aria-label")) {
-              svg.removeAttribute("aria-label");
-            }
-            svg.querySelectorAll("title").forEach((title) => title.remove());
-          });
-        });
+      const isVisible = (element) => {
+        const style = window.getComputedStyle(element);
+        return style.display !== "none" &&
+          style.visibility !== "hidden" &&
+          element.getClientRects().length > 0;
       };
 
-      const normalizeControls = () => {
-        normalizeButton(".readermode", "Reader mode");
-        normalizeButton(".global-graph-icon", "Global Graph");
+      const keepOnlyOne = (selector, preferred) => {
+        const elements = Array.from(document.querySelectorAll(selector));
+        if (elements.length === 0) return null;
+
+        const keep =
+          elements.find((element) => preferred(element) && isVisible(element)) ??
+          elements.find(isVisible) ??
+          elements.find(preferred) ??
+          elements[0];
+
+        elements.forEach((element) => {
+          if (element !== keep) element.remove();
+        });
+        return keep;
+      };
+
+      const normalizeButton = (button, label) => {
+        if (!button) return;
+        button.setAttribute("type", "button");
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+
+        const icons = Array.from(button.querySelectorAll("svg"));
+        icons.slice(1).forEach((icon) => icon.remove());
+
+        const icon = icons[0];
+        if (!icon) return;
+        icon.setAttribute("aria-hidden", "true");
+        icon.setAttribute("focusable", "false");
+        icon.removeAttribute("aria-label");
+        icon.querySelectorAll("title").forEach((title) => title.remove());
       };
 
       let queued = false;
-      const scheduleNormalize = () => {
+      const run = () => {
         if (queued) return;
         queued = true;
         window.requestAnimationFrame(() => {
           queued = false;
-          normalizeControls();
+
+          // Graph is configured in the right sidebar. Remove any extra Graph
+          // component panels there, then keep one global-graph control.
+          keepOnlyOne("#quartz-body .sidebar.right .graph", (element) =>
+            Boolean(element.closest(".sidebar.right"))
+          );
+          const graphButton = keepOnlyOne(".global-graph-icon", (element) =>
+            Boolean(element.closest(".sidebar.right"))
+          );
+          normalizeButton(graphButton, "Global Graph");
+
+          // Reader Mode belongs in the left toolbar. Keep one button and one
+          // decorative SVG, regardless of how many layout copies are present.
+          const readerButton = keepOnlyOne(".readermode", (element) =>
+            Boolean(element.closest(".sidebar.left"))
+          );
+          normalizeButton(readerButton, "Reader mode");
         });
       };
 
-      scheduleNormalize();
-      document.addEventListener("nav", scheduleNormalize);
-      document.addEventListener("render", scheduleNormalize);
+      run();
+      document.addEventListener("nav", run);
+      document.addEventListener("render", run);
+      window.addEventListener("pageshow", run);
+      window.addEventListener("resize", run, { passive: true });
 
-      const observer = new MutationObserver(scheduleNormalize);
-      if (document.body) {
+      const observe = () => {
+        if (!document.body) return;
+        const observer = new MutationObserver(run);
         observer.observe(document.body, { childList: true, subtree: true });
+      };
+
+      if (document.body) {
+        observe();
       } else {
         document.addEventListener("DOMContentLoaded", () => {
-          observer.observe(document.body, { childList: true, subtree: true });
-          scheduleNormalize();
+          observe();
+          run();
         }, { once: true });
       }
     })();
