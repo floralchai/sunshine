@@ -38,66 +38,6 @@ const Header: QuartzComponent = ({ children }: QuartzComponentProps) => {
 // SPA navigation leave multiple plugin controls in the document.
 Header.afterDOMLoaded = `
   (() => {
-    // Keep one Graph component and Reader Mode control across responsive
-    // layouts and Quartz SPA navigation. The global-graph overlay is not
-    // targeted because it is an intentional full-screen view.
-    const dedupeResponsiveControls = () => {
-      const keepOne = (selector, preferred) => {
-        const elements = Array.from(document.querySelectorAll(selector))
-        const keep = elements.find(preferred) ?? elements[0]
-        elements.forEach((element) => {
-          if (element === keep) {
-            if (element.dataset.responsiveDuplicate === "true") {
-              element.style.removeProperty("display")
-              delete element.dataset.responsiveDuplicate
-              element.removeAttribute("aria-hidden")
-              element.removeAttribute("tabindex")
-            }
-            return
-          }
-          element.style.setProperty("display", "none", "important")
-          element.dataset.responsiveDuplicate = "true"
-          element.setAttribute("aria-hidden", "true")
-          element.setAttribute("tabindex", "-1")
-        })
-        return keep
-      }
-
-      const graph = keepOne("#quartz-body .sidebar.right .graph, #quartz-body .graph", (element) =>
-        element.closest("#quartz-body .sidebar.right")
-      )
-      // Also guard against a duplicated local canvas wrapper inside the graph.
-      if (graph) {
-        const containers = Array.from(graph.querySelectorAll(".graph-container"))
-        containers.slice(1).forEach((container) => {
-          container.style.setProperty("display", "none", "important")
-          container.dataset.responsiveDuplicate = "true"
-          container.setAttribute("aria-hidden", "true")
-        })
-      }
-
-      keepOne("#quartz-body .readermode", (element) =>
-        element.closest("#quartz-body .sidebar.left")
-      )
-    }
-
-    let dedupeQueued = false
-    const scheduleControlDedupe = () => {
-      if (dedupeQueued) return
-      dedupeQueued = true
-      window.requestAnimationFrame(() => {
-        dedupeQueued = false
-        dedupeResponsiveControls()
-      })
-    }
-
-    scheduleControlDedupe()
-    window.addEventListener("resize", scheduleControlDedupe, { passive: true })
-    window.addEventListener("pageshow", scheduleControlDedupe)
-    document.addEventListener("nav", scheduleControlDedupe)
-    const observer = new MutationObserver(scheduleControlDedupe)
-    observer.observe(document.body, { childList: true, subtree: true })
-
     // A small, persistent Cream/White theme switch. Delegated clicks and the
     // nav event keep it working after Quartz SPA page transitions.
     const themeStorageKey = "tawnyflor-color-mode"
