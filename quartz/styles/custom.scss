@@ -2346,3 +2346,68 @@ html[data-color-mode="cream"] #quartz-body > .sidebar.right,
 html[data-color-mode="cream"] #quartz-body .sidebar.right {
   background-color: #fff7e9 !important;
 }
+
+
+/* ==========================================================
+   SIDEBAR EDGE-TO-EDGE FRAME + BLACK GRAPH VIEW ICON
+   Desktop sidebars span the viewport height with vertical
+   borders only; mobile keeps the natural stacked layout.
+   ========================================================== */
+@media (min-width: 801px) {
+  #quartz-body > .sidebar.left,
+  #quartz-body > .sidebar.right {
+    position: sticky !important;
+    top: 0 !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    border-left: 1px solid #d8c4ed !important;
+    border-right: 1px solid #d8c4ed !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Do not add horizontal edges to either sidebar. Their vertical
+   borders remain visible; small screens retain natural page flow. */
+#quartz-body > .sidebar.left,
+#quartz-body > .sidebar.right {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 1px solid #d8c4ed !important;
+  border-right: 1px solid #d8c4ed !important;
+}
+
+@media (max-width: 800px) {
+  #quartz-body > .sidebar.left,
+  #quartz-body > .sidebar.right {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* Make the Graph View / global graph icon solid black. */
+#quartz-body .sidebar.right .graph .global-graph-icon {
+  color: #000 !important;
+  fill: #000 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 transparent !important;
+}
+
+#quartz-body .sidebar.right .graph .global-graph-icon svg,
+#quartz-body .sidebar.right .graph .global-graph-icon svg path {
+  color: #000 !important;
+  fill: #000 !important;
+}
