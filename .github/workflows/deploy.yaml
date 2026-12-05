@@ -84,9 +84,11 @@ jobs:
           echo "Generated homepage: Reader Mode controls=$READER_COUNT; Graph controls=$GRAPH_COUNT"
           test "$READER_COUNT" = "1"
           test "$GRAPH_COUNT" = "1"
-          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleControlsInstalled' public/static/scripts | head -n 1)"
+          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleGlyphsInstalled' public/static/scripts | head -n 1)"
           test -n "$CONTROL_SCRIPT"
-          echo "Single-control normalizer emitted: $CONTROL_SCRIPT"
+          grep -q 'data-tawny-single-glyph' "$CONTROL_SCRIPT"
+          grep -q 'M12 7v14' "$CONTROL_SCRIPT"
+          echo "Single-symbol Reader Mode and Graph glyphs emitted: $CONTROL_SCRIPT"
 
           # The shared Waline component must be present on every generated
           # Quartz page, not only the homepage. The standalone Neocities
@@ -165,7 +167,7 @@ jobs:
           test "$READER_COUNT" = "1"
           test "$GRAPH_COUNT" = "1"
 
-          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleControlsInstalled' public/static/scripts | head -n 1)"
+          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleGlyphsInstalled' public/static/scripts | head -n 1)"
           CONTROL_ASSET="$(printf '%s' "$CONTROL_SCRIPT" | sed 's|^public/||')"
           CONTROL_FILE="$(mktemp)"
           CONTROL_STATUS="$(curl --location --silent --show-error --fail \
@@ -173,8 +175,10 @@ jobs:
             --output "$CONTROL_FILE" --write-out '%{http_code}' \
             "https://tawnyflor.neocities.org/$CONTROL_ASSET")"
           test "$CONTROL_STATUS" = "200"
-          grep -q '__tawnyFlorSingleControlsInstalled' "$CONTROL_FILE"
-          echo "Published single-control script is reachable."
+          grep -q '__tawnyFlorSingleGlyphsInstalled' "$CONTROL_FILE"
+          grep -q 'data-tawny-single-glyph' "$CONTROL_FILE"
+          grep -q 'M12 7v14' "$CONTROL_FILE"
+          echo "Published single-symbol icon script is reachable."
 
           echo "Homepage HTML and the Waline mount are publicly reachable."
 
