@@ -2151,8 +2151,10 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
     url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261205-full-original1") !important;
   background-repeat: no-repeat, no-repeat !important;
   background-position: center center, center center !important;
-  background-size: auto, contain !important;
+  background-size: auto, cover !important;
   background-blend-mode: normal, multiply !important;
+  border: 1px solid #d8c4ed !important;
+  box-sizing: border-box !important;
 }
 
 html[data-color-mode="cream"] #quartz-body > .sidebar.right,
@@ -2162,6 +2164,8 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
     url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261205-full-original1") !important;
   background-repeat: no-repeat, no-repeat !important;
   background-position: center center, center center !important;
-  background-size: auto, contain !important;
+  background-size: auto, cover !important;
   background-blend-mode: normal, multiply !important;
+  border: 1px solid #d8c4ed !important;
+  box-sizing: border-box !important;
 }
