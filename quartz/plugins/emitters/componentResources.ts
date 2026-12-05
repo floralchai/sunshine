@@ -104,6 +104,7 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         svg.setAttribute("aria-hidden", "true");
         svg.setAttribute("focusable", "false");
         svg.setAttribute("style", "fill:none;stroke:currentColor;");
+        svg.setAttribute("data-tawny-single-glyph", kind);
 
         if (kind === "reader") {
           svg.setAttribute("class", "readerIcon");
@@ -150,6 +151,12 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         button.setAttribute("type", "button");
         button.setAttribute("aria-label", label);
         button.setAttribute("title", label);
+        const existingIcon = button.querySelector("svg[data-tawny-single-glyph]");
+        if (
+          existingIcon &&
+          existingIcon.getAttribute("data-tawny-single-glyph") === kind &&
+          button.children.length === 1
+        ) return;
         button.replaceChildren(createIcon(kind));
       };
 
