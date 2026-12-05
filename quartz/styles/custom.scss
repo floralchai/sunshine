@@ -2392,8 +2392,7 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
   }
 }
 
-/* Plugin toolbar icons: matching, high-contrast controls.
-   Keep one clean black SVG inside a soft white button surface. */
+/* Transparent toolbar controls with clear, single black icons. */
 #quartz-body .sidebar.left .readermode,
 #quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon {
   box-sizing: border-box !important;
@@ -2406,13 +2405,13 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
   min-height: 34px !important;
   padding: 6px !important;
   margin: 0.3rem !important;
-  border: 1px solid #cbb9df !important;
-  border-radius: 10px !important;
-  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: #000000 !important;
   fill: #000000 !important;
   opacity: 1 !important;
-  box-shadow: 0 1px 3px rgba(54, 38, 76, 0.16) !important;
+  box-shadow: none !important;
   filter: none !important;
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
@@ -2421,8 +2420,7 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
 
 #quartz-body .sidebar.left .readermode:hover,
 #quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon:hover {
-  background: #f2ebfa !important;
-  border-color: #9e83bf !important;
+  background: transparent !important;
 }
 
 #quartz-body .sidebar.left .readermode:focus-visible,
@@ -2443,10 +2441,10 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
 #quartz-body .sidebar.right .graph > .graph-outer > .global-graph-icon svg {
   position: static !important;
   display: block !important;
-  width: 20px !important;
-  height: 20px !important;
-  max-width: 20px !important;
-  max-height: 20px !important;
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
   margin: 0 !important;
   color: #000000 !important;
   fill: #000000 !important;
