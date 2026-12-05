@@ -77,6 +77,17 @@ jobs:
           grep -q 'class="waline-comments"' public/index.html
           grep -q 'id="waline-comments-mount"' public/index.html
 
+          # Assert the production homepage contains one actual control of each
+          # type, and that the deduplication script was emitted as an asset.
+          READER_COUNT="$(grep -o 'class="readermode"' public/index.html | wc -l | tr -d ' ')"
+          GRAPH_COUNT="$(grep -o 'class="global-graph-icon"' public/index.html | wc -l | tr -d ' ')"
+          echo "Generated homepage: Reader Mode controls=$READER_COUNT; Graph controls=$GRAPH_COUNT"
+          test "$READER_COUNT" = "1"
+          test "$GRAPH_COUNT" = "1"
+          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleControlsInstalled' public/static/scripts | head -n 1)"
+          test -n "$CONTROL_SCRIPT"
+          echo "Single-control normalizer emitted: $CONTROL_SCRIPT"
+
           # The shared Waline component must be present on every generated
           # Quartz page, not only the homepage. The standalone Neocities
           # not_found.html and the standalone 404 fallback are intentionally
@@ -147,6 +158,24 @@ jobs:
           test "$STATUS" = "200"
           grep -q "Welcome to Tawny Flor" "$PAGE_FILE"
           grep -q 'id="waline-comments-mount"' "$PAGE_FILE"
+
+          READER_COUNT="$(grep -o 'class="readermode"' "$PAGE_FILE" | wc -l | tr -d ' ')"
+          GRAPH_COUNT="$(grep -o 'class="global-graph-icon"' "$PAGE_FILE" | wc -l | tr -d ' ')"
+          echo "Published homepage: Reader Mode controls=$READER_COUNT; Graph controls=$GRAPH_COUNT"
+          test "$READER_COUNT" = "1"
+          test "$GRAPH_COUNT" = "1"
+
+          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleControlsInstalled' public/static/scripts | head -n 1)"
+          CONTROL_ASSET="$(printf '%s' "$CONTROL_SCRIPT" | sed 's|^public/||')"
+          CONTROL_FILE="$(mktemp)"
+          CONTROL_STATUS="$(curl --location --silent --show-error --fail \
+            --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 2 \
+            --output "$CONTROL_FILE" --write-out '%{http_code}' \
+            "https://tawnyflor.neocities.org/$CONTROL_ASSET")"
+          test "$CONTROL_STATUS" = "200"
+          grep -q '__tawnyFlorSingleControlsInstalled' "$CONTROL_FILE"
+          echo "Published single-control script is reachable."
+
           echo "Homepage HTML and the Waline mount are publicly reachable."
 
           CSS_FILE="$(mktemp)"
