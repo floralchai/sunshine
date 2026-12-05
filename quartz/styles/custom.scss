@@ -1926,3 +1926,197 @@ body,
   box-shadow: 0 4px 12px rgba(65, 48, 88, .24),
               0 1px 4px rgba(65, 48, 88, .14) !important;
 }
+
+
+/* ==========================================================
+   TAWNYFLOR CREAM MODE
+   The control in the top navigation toggles this palette and
+   remembers the choice across reloads and Quartz SPA navigation.
+   The lavender left sidebar and rainbow right sidebar stay intact.
+   ========================================================== */
+.cream-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 40px;
+  padding: .45rem .8rem;
+  border: 1px solid #ddcbed;
+  border-bottom: 1px solid #ddcbed;
+  border-radius: 0;
+  background: rgba(255, 255, 255, .9);
+  color: #6b5595;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cream-mode-toggle:hover,
+.cream-mode-toggle:focus-visible {
+  background: #e7def5;
+  color: #514477;
+  border-color: #c5a5dc;
+}
+.cream-mode-toggle:focus-visible {
+  outline: 2px solid #9b83bd;
+  outline-offset: 2px;
+}
+.cream-mode-toggle.is-active {
+  background: #fff1d8;
+  border-color: #d9bd8d;
+  color: #72542e;
+}
+
+:root[data-color-mode="cream"] {
+  color-scheme: light;
+  --wiki-bg: #fff9ed;
+  --wiki-surface: #f7efdf;
+  --wiki-border: #d9ccb5;
+  --wiki-text: #4b4034;
+  --wiki-muted: #786b59;
+  --wiki-link: #805a36;
+  --light: #fff9ed;
+  --lightgray: #efe4cf;
+  --gray: #b9a17b;
+  --darkgray: #74634e;
+  --dark: #44392e;
+  --secondary: #876b49;
+  --tertiary: #bd9866;
+  --highlight: rgba(194, 153, 92, .2);
+  --textHighlight: #e8d3a688;
+}
+
+html[data-color-mode="cream"],
+html[data-color-mode="cream"] body {
+  background: #fff8e8 !important;
+  color: #4b4034 !important;
+  color-scheme: light;
+}
+html[data-color-mode="cream"] .page,
+html[data-color-mode="cream"] #quartz-body,
+html[data-color-mode="cream"] #quartz-body > .center,
+html[data-color-mode="cream"] #quartz-body .center,
+html[data-color-mode="cream"] #quartz-body .center article,
+html[data-color-mode="cream"] #quartz-body .page-header,
+html[data-color-mode="cream"] #quartz-body .page-footer,
+html[data-color-mode="cream"] #quartz-body footer {
+  background-color: #fff9ed !important;
+  color: #4b4034 !important;
+}
+html[data-color-mode="cream"] .center h1,
+html[data-color-mode="cream"] .center h2,
+html[data-color-mode="cream"] .center h3,
+html[data-color-mode="cream"] .center h4,
+html[data-color-mode="cream"] .center h5,
+html[data-color-mode="cream"] .center h6 {
+  color: #514334;
+}
+html[data-color-mode="cream"] a {
+  color: #805a36;
+}
+html[data-color-mode="cream"] .center blockquote,
+html[data-color-mode="cream"] blockquote {
+  background-color: #f7efdf !important;
+  border-left-color: #c9a879;
+  color: #5d503f;
+}
+html[data-color-mode="cream"] table {
+  background-color: #fffaf1 !important;
+}
+html[data-color-mode="cream"] th {
+  background-color: #f1e6d2 !important;
+  border-color: #d9ccb5 !important;
+  color: #4b4034;
+}
+html[data-color-mode="cream"] td {
+  background-color: #fffaf1 !important;
+  border-color: #d9ccb5 !important;
+  color: #4b4034;
+}
+html[data-color-mode="cream"] tr:nth-child(even) td {
+  background-color: #fbf3e5 !important;
+}
+html[data-color-mode="cream"] pre,
+html[data-color-mode="cream"] code {
+  background-color: #f4ead8 !important;
+  border-color: #d9ccb5 !important;
+  color: #4b4034;
+}
+html[data-color-mode="cream"] .search > .search-container,
+html[data-color-mode="cream"] .search > .search-container > .search-space > input,
+html[data-color-mode="cream"] .search > .search-container > .search-space > .search-layout,
+html[data-color-mode="cream"] .search > .search-container > .search-space > .search-layout > .results-container,
+html[data-color-mode="cream"] .search > .search-container > .search-space > .search-layout > .preview-container,
+html[data-color-mode="cream"] .search > .search-container > .search-space > .tag-suggestions {
+  background-color: #fff9ed !important;
+  color: #4b4034 !important;
+}
+
+/* The left sidebar retains its established lavender identity in Cream mode. */
+html[data-color-mode="cream"] #quartz-body > .sidebar.left,
+html[data-color-mode="cream"] #quartz-body .sidebar.left {
+  background-color: #f2e9fb !important;
+  background-image: linear-gradient(145deg, #f8f0ff 0%, #f1e8fa 55%, #fff0f5 100%) !important;
+  color: #514477 !important;
+}
+
+/* Keep the rainbow behind the right sidebar, vertically centred and sized
+   slightly larger so it remains visible behind Graph, TOC and Backlinks. */
+#quartz-body > .sidebar.right,
+#quartz-body .sidebar.right {
+  background-color: #fff !important;
+  background-image: url("/static/images/tawnyflor-rainbow-transparent.svg?v=20261205-cream1") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: min(125%, 620px) auto !important;
+  background-attachment: scroll !important;
+}
+html[data-color-mode="cream"] #quartz-body > .sidebar.right,
+html[data-color-mode="cream"] #quartz-body .sidebar.right {
+  background-color: #fff8e8 !important;
+}
+#quartz-body .sidebar.right > .graph,
+#quartz-body .sidebar.right > .toc,
+#quartz-body .sidebar.right > .backlinks,
+#quartz-body .sidebar.right .graph,
+#quartz-body .sidebar.right .graph-outer,
+#quartz-body .sidebar.right .graph-container,
+#quartz-body .sidebar.right .toc,
+#quartz-body .sidebar.right .toc-content,
+#quartz-body .sidebar.right .backlinks,
+#quartz-body .sidebar.right .backlinks ul {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* The graph's network icon opens .global-graph-outer.active.
+   Give the opened view a readable translucent backdrop and a coloured canvas. */
+#quartz-body .sidebar.right .graph > .global-graph-outer.active {
+  display: block !important;
+  background: rgba(244, 238, 250, .78) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+#quartz-body .sidebar.right .graph > .global-graph-outer > .global-graph-container {
+  background-color: #fff !important;
+  background-image: linear-gradient(145deg, #ffffff 0%, #faf7ff 100%) !important;
+  border: 1px solid #d8c4ed !important;
+  box-shadow: 0 18px 55px rgba(65, 48, 88, .24) !important;
+}
+html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph-outer.active {
+  background: rgba(88, 69, 43, .28) !important;
+}
+html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph-outer > .global-graph-container {
+  background-color: #fff8e8 !important;
+  background-image: linear-gradient(145deg, #fffaf0 0%, #f7edda 100%) !important;
+  border-color: #d9c7a7 !important;
+  box-shadow: 0 18px 55px rgba(76, 58, 32, .22) !important;
+}
+
+@media (max-width: 800px) {
+  #quartz-body > .sidebar.right,
+  #quartz-body .sidebar.right {
+    background-position: center center !important;
+    background-size: min(125%, 620px) auto !important;
+  }
+}
