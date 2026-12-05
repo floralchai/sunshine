@@ -77,18 +77,17 @@ jobs:
           grep -q 'class="waline-comments"' public/index.html
           grep -q 'id="waline-comments-mount"' public/index.html
 
-          # Assert the production homepage contains one actual control of each
-          # type, and that the deduplication script was emitted as an asset.
+          # Assert the generated homepage contains one server-rendered button
+          # and one replacement SVG for each plugin control.
           READER_COUNT="$(grep -o 'class="readermode"' public/index.html | wc -l | tr -d ' ')"
           GRAPH_COUNT="$(grep -o 'class="global-graph-icon"' public/index.html | wc -l | tr -d ' ')"
-          echo "Generated homepage: Reader Mode controls=$READER_COUNT; Graph controls=$GRAPH_COUNT"
+          READER_GLYPH_COUNT="$(grep -o 'data-tawnyflor-single-glyph="reader"' public/index.html | wc -l | tr -d ' ')"
+          GRAPH_GLYPH_COUNT="$(grep -o 'data-tawnyflor-single-glyph="graph"' public/index.html | wc -l | tr -d ' ')"
+          echo "Generated homepage: Reader Mode=$READER_COUNT/$READER_GLYPH_COUNT; Graph=$GRAPH_COUNT/$GRAPH_GLYPH_COUNT"
           test "$READER_COUNT" = "1"
           test "$GRAPH_COUNT" = "1"
-          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleGlyphsInstalled' public/static/scripts | head -n 1)"
-          test -n "$CONTROL_SCRIPT"
-          grep -q 'data-tawny-single-glyph' "$CONTROL_SCRIPT"
-          grep -q 'M12 7v14' "$CONTROL_SCRIPT"
-          echo "Single-symbol Reader Mode and Graph glyphs emitted: $CONTROL_SCRIPT"
+          test "$READER_GLYPH_COUNT" = "1"
+          test "$GRAPH_GLYPH_COUNT" = "1"
 
           # The shared Waline component must be present on every generated
           # Quartz page, not only the homepage. The standalone Neocities
@@ -163,22 +162,13 @@ jobs:
 
           READER_COUNT="$(grep -o 'class="readermode"' "$PAGE_FILE" | wc -l | tr -d ' ')"
           GRAPH_COUNT="$(grep -o 'class="global-graph-icon"' "$PAGE_FILE" | wc -l | tr -d ' ')"
-          echo "Published homepage: Reader Mode controls=$READER_COUNT; Graph controls=$GRAPH_COUNT"
+          READER_GLYPH_COUNT="$(grep -o 'data-tawnyflor-single-glyph="reader"' "$PAGE_FILE" | wc -l | tr -d ' ')"
+          GRAPH_GLYPH_COUNT="$(grep -o 'data-tawnyflor-single-glyph="graph"' "$PAGE_FILE" | wc -l | tr -d ' ')"
+          echo "Published homepage: Reader Mode=$READER_COUNT/$READER_GLYPH_COUNT; Graph=$GRAPH_COUNT/$GRAPH_GLYPH_COUNT"
           test "$READER_COUNT" = "1"
           test "$GRAPH_COUNT" = "1"
-
-          CONTROL_SCRIPT="$(grep -Rl -F '__tawnyFlorSingleGlyphsInstalled' public/static/scripts | head -n 1)"
-          CONTROL_ASSET="$(printf '%s' "$CONTROL_SCRIPT" | sed 's|^public/||')"
-          CONTROL_FILE="$(mktemp)"
-          CONTROL_STATUS="$(curl --location --silent --show-error --fail \
-            --connect-timeout 10 --max-time 30 --retry 3 --retry-delay 2 \
-            --output "$CONTROL_FILE" --write-out '%{http_code}' \
-            "https://tawnyflor.neocities.org/$CONTROL_ASSET")"
-          test "$CONTROL_STATUS" = "200"
-          grep -q '__tawnyFlorSingleGlyphsInstalled' "$CONTROL_FILE"
-          grep -q 'data-tawny-single-glyph' "$CONTROL_FILE"
-          grep -q 'M12 7v14' "$CONTROL_FILE"
-          echo "Published single-symbol icon script is reachable."
+          test "$READER_GLYPH_COUNT" = "1"
+          test "$GRAPH_GLYPH_COUNT" = "1"
 
           echo "Homepage HTML and the Waline mount are publicly reachable."
 
