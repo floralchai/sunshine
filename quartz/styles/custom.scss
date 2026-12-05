@@ -2332,13 +2332,16 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
     overflow: visible !important;
   }
 }
-/* Show only the inline SVG in these two buttons */
+
+/* Plain transparent buttons showing one inline icon */
 button.readermode,
 button.global-graph-icon {
-  background-image: none !important;
-  -webkit-mask-image: none !important;
-          mask-image: none !important;
-  text-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-mask: none !important;
+          mask: none !important;
+  color: #514477 !important;
 
   &::before,
   &::after {
@@ -2346,7 +2349,13 @@ button.global-graph-icon {
   }
 
   > svg {
-    background: none !important;
-    filter: none !important;
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: auto;
+    fill: none !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 }
