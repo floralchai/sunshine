@@ -18,6 +18,16 @@ const Header: QuartzComponent = ({ children }: QuartzComponentProps) => {
         <a href="/README">Diary of Notes</a>
         <a href="/notes-and-diary">Diary</a>
         <a href="https://github.com/floralchai/sunshine" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <button
+          type="button"
+          class="cream-mode-toggle"
+          aria-pressed="false"
+          aria-label="Switch to cream mode"
+          title="Switch to cream mode"
+        >
+          <span aria-hidden="true">☼</span>
+          <span>Cream</span>
+        </button>
       </nav>
       <div class="site-header-title">{children}</div>
     </header>
@@ -66,6 +76,43 @@ Header.afterDOMLoaded = `
     window.addEventListener("pageshow", dedupeReaderMode)
     const observer = new MutationObserver(dedupeReaderMode)
     observer.observe(document.body, { childList: true, subtree: true })
+
+    // A small, persistent Cream/White theme switch. Delegated clicks and the
+    // nav event keep it working after Quartz SPA page transitions.
+    const themeStorageKey = "tawnyflor-color-mode"
+    const syncCreamButton = () => {
+      const isCream = document.documentElement.dataset.colorMode === "cream"
+      document.querySelectorAll(".cream-mode-toggle").forEach((button) => {
+        button.setAttribute("aria-pressed", String(isCream))
+        button.setAttribute("aria-label", isCream ? "Switch to white mode" : "Switch to cream mode")
+        button.setAttribute("title", isCream ? "Switch to white mode" : "Switch to cream mode")
+        button.classList.toggle("is-active", isCream)
+      })
+    }
+
+    let savedMode = "light"
+    try {
+      savedMode = localStorage.getItem(themeStorageKey) === "cream" ? "cream" : "light"
+    } catch (_) {}
+    document.documentElement.dataset.colorMode = savedMode
+    syncCreamButton()
+
+    document.addEventListener("click", (event) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const button = target.closest(".cream-mode-toggle")
+      if (!button) return
+      event.preventDefault()
+      const nextMode = document.documentElement.dataset.colorMode === "cream" ? "light" : "cream"
+      document.documentElement.dataset.colorMode = nextMode
+      try {
+        localStorage.setItem(themeStorageKey, nextMode)
+      } catch (_) {}
+      syncCreamButton()
+      window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: nextMode } }))
+    })
+
+    document.addEventListener("nav", syncCreamButton)
   })()
 `
 
