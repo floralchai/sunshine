@@ -754,7 +754,8 @@ ul.tags a:hover {
   }
 }
 
-  /* Make the Search control and its visible input use the sidebar's available
+@media (max-width: 800px) {
+    /* Make the Search control and its visible input use the sidebar's available
      content width without overflowing or retaining an oversized intrinsic width. */
   #quartz-body .sidebar.left .search {
     display: block;
