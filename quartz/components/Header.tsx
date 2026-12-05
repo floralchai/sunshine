@@ -38,43 +38,64 @@ const Header: QuartzComponent = ({ children }: QuartzComponentProps) => {
 // SPA navigation leave multiple plugin controls in the document.
 Header.afterDOMLoaded = `
   (() => {
-    const selector = ".readermode"
-    const dedupeReaderMode = () => {
-      const buttons = Array.from(document.querySelectorAll(selector))
+    // Keep one Graph component and Reader Mode control across responsive
+    // layouts and Quartz SPA navigation. The global-graph overlay is not
+    // targeted because it is an intentional full-screen view.
+    const dedupeResponsiveControls = () => {
+      const keepOne = (selector, preferred) => {
+        const elements = Array.from(document.querySelectorAll(selector))
+        const keep = elements.find(preferred) ?? elements[0]
+        elements.forEach((element) => {
+          if (element === keep) {
+            if (element.dataset.responsiveDuplicate === "true") {
+              element.style.removeProperty("display")
+              delete element.dataset.responsiveDuplicate
+              element.removeAttribute("aria-hidden")
+              element.removeAttribute("tabindex")
+            }
+            return
+          }
+          element.style.setProperty("display", "none", "important")
+          element.dataset.responsiveDuplicate = "true"
+          element.setAttribute("aria-hidden", "true")
+          element.setAttribute("tabindex", "-1")
+        })
+        return keep
+      }
 
-      buttons.forEach((button) => {
-        if (button.dataset.readerModeDuplicate === "true") {
-          button.style.removeProperty("display")
-          button.removeAttribute("data-reader-mode-duplicate")
-          button.removeAttribute("aria-hidden")
-          button.removeAttribute("tabindex")
-        }
-      })
+      const graph = keepOne("#quartz-body .sidebar.right .graph, #quartz-body .graph", (element) =>
+        element.closest("#quartz-body .sidebar.right")
+      )
+      // Also guard against a duplicated local canvas wrapper inside the graph.
+      if (graph) {
+        const containers = Array.from(graph.querySelectorAll(".graph-container"))
+        containers.slice(1).forEach((container) => {
+          container.style.setProperty("display", "none", "important")
+          container.dataset.responsiveDuplicate = "true"
+          container.setAttribute("aria-hidden", "true")
+        })
+      }
 
-      const visible = buttons.filter((button) => {
-        const style = window.getComputedStyle(button)
-        return style.display !== "none" &&
-          style.visibility !== "hidden" &&
-          button.getClientRects().length > 0
-      })
+      keepOne("#quartz-body .readermode", (element) =>
+        element.closest("#quartz-body .sidebar.left")
+      )
+    }
 
-      const keep = visible.find((button) =>
-        button.closest("#quartz-body .sidebar.left")
-      ) ?? visible[0]
-
-      visible.forEach((button) => {
-        if (button === keep) return
-        button.style.setProperty("display", "none", "important")
-        button.dataset.readerModeDuplicate = "true"
-        button.setAttribute("aria-hidden", "true")
-        button.setAttribute("tabindex", "-1")
+    let dedupeQueued = false
+    const scheduleControlDedupe = () => {
+      if (dedupeQueued) return
+      dedupeQueued = true
+      window.requestAnimationFrame(() => {
+        dedupeQueued = false
+        dedupeResponsiveControls()
       })
     }
 
-    dedupeReaderMode()
-    window.addEventListener("resize", dedupeReaderMode, { passive: true })
-    window.addEventListener("pageshow", dedupeReaderMode)
-    const observer = new MutationObserver(dedupeReaderMode)
+    scheduleControlDedupe()
+    window.addEventListener("resize", scheduleControlDedupe, { passive: true })
+    window.addEventListener("pageshow", scheduleControlDedupe)
+    document.addEventListener("nav", scheduleControlDedupe)
+    const observer = new MutationObserver(scheduleControlDedupe)
     observer.observe(document.body, { childList: true, subtree: true })
 
     // A small, persistent Cream/White theme switch. Delegated clicks and the
