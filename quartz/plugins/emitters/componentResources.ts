@@ -82,53 +82,75 @@ async function joinScripts(scripts: string[]): Promise<string> {
 }
 
 function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentResources) {
-  // Keep exactly one Reader Mode control and one Global Graph control in the
-  // rendered page. The upstream plugins each render a single SVG; duplicate
-  // component instances can otherwise leave repeated controls in responsive
-  // layouts or after SPA navigation. Preserve the original SVG paths/styles.
+  // Keep one functional control per plugin and use one clear, single-symbol
+  // SVG for each. The original plugin artwork looked like repeated books and
+  // stacked graph clusters at the actual toolbar size.
   componentResources.afterDOMLoaded.push(`
     (() => {
-      if (window.__tawnyFlorSingleControlsInstalled) return;
-      window.__tawnyFlorSingleControlsInstalled = true;
+      if (window.__tawnyFlorSingleGlyphsInstalled) return;
+      window.__tawnyFlorSingleGlyphsInstalled = true;
 
-      const isVisible = (element) => {
-        const style = window.getComputedStyle(element);
-        return style.display !== "none" &&
-          style.visibility !== "hidden" &&
-          element.getClientRects().length > 0;
+      const createIcon = (kind) => {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("width", kind === "reader" ? "20" : "24");
+        svg.setAttribute("height", kind === "reader" ? "20" : "24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.7");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        svg.setAttribute("style", "fill:none;stroke:currentColor;");
+
+        if (kind === "reader") {
+          svg.setAttribute("class", "readerIcon");
+          const center = document.createElementNS(ns, "path");
+          center.setAttribute("d", "M12 7v14");
+          const book = document.createElementNS(ns, "path");
+          book.setAttribute("d", "M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13M3 18a1 1 0 0 0 1 1h5a3 3 0 0 1 3 3 3 3 0 0 1 3-3h5a1 1 0 0 0 1-1");
+          svg.append(center, book);
+        } else {
+          const branches = document.createElementNS(ns, "path");
+          branches.setAttribute("d", "M12 7.5v3.7M10.1 12.6l-3.2 3.2M13.9 12.6l3.2 3.2");
+          svg.appendChild(branches);
+          [
+            [12, 5.5],
+            [5.5, 18.5],
+            [18.5, 18.5],
+          ].forEach(([cx, cy]) => {
+            const node = document.createElementNS(ns, "circle");
+            node.setAttribute("cx", String(cx));
+            node.setAttribute("cy", String(cy));
+            node.setAttribute("r", "2.5");
+            svg.appendChild(node);
+          });
+        }
+        return svg;
       };
 
       const keepOnlyOne = (selector, preferred) => {
         const elements = Array.from(document.querySelectorAll(selector));
         if (elements.length === 0) return null;
-
         const keep =
-          elements.find((element) => preferred(element) && isVisible(element)) ??
-          elements.find(isVisible) ??
+          elements.find((element) => preferred(element) && element.getClientRects().length) ??
+          elements.find((element) => element.getClientRects().length) ??
           elements.find(preferred) ??
           elements[0];
-
         elements.forEach((element) => {
           if (element !== keep) element.remove();
         });
         return keep;
       };
 
-      const normalizeButton = (button, label) => {
+      const normalizeButton = (button, label, kind) => {
         if (!button) return;
         button.setAttribute("type", "button");
         button.setAttribute("aria-label", label);
         button.setAttribute("title", label);
-
-        const icons = Array.from(button.querySelectorAll("svg"));
-        icons.slice(1).forEach((icon) => icon.remove());
-
-        const icon = icons[0];
-        if (!icon) return;
-        icon.setAttribute("aria-hidden", "true");
-        icon.setAttribute("focusable", "false");
-        icon.removeAttribute("aria-label");
-        icon.querySelectorAll("title").forEach((title) => title.remove());
+        button.replaceChildren(createIcon(kind));
       };
 
       let queued = false;
@@ -138,22 +160,18 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         window.requestAnimationFrame(() => {
           queued = false;
 
-          // Graph is configured in the right sidebar. Remove any extra Graph
-          // component panels there, then keep one global-graph control.
           keepOnlyOne("#quartz-body .sidebar.right .graph", (element) =>
             Boolean(element.closest(".sidebar.right"))
           );
           const graphButton = keepOnlyOne(".global-graph-icon", (element) =>
             Boolean(element.closest(".sidebar.right"))
           );
-          normalizeButton(graphButton, "Global Graph");
+          normalizeButton(graphButton, "Global Graph", "graph");
 
-          // Reader Mode belongs in the left toolbar. Keep one button and one
-          // decorative SVG, regardless of how many layout copies are present.
           const readerButton = keepOnlyOne(".readermode", (element) =>
             Boolean(element.closest(".sidebar.left"))
           );
-          normalizeButton(readerButton, "Reader mode");
+          normalizeButton(readerButton, "Reader mode", "reader");
         });
       };
 
@@ -168,7 +186,6 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         const observer = new MutationObserver(run);
         observer.observe(document.body, { childList: true, subtree: true });
       };
-
       if (document.body) {
         observe();
       } else {
