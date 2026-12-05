@@ -2332,3 +2332,21 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
     overflow: visible !important;
   }
 }
+/* Show only the inline SVG in these two buttons */
+button.readermode,
+button.global-graph-icon {
+  background-image: none !important;
+  -webkit-mask-image: none !important;
+          mask-image: none !important;
+  text-shadow: none !important;
+
+  &::before,
+  &::after {
+    content: none !important;
+  }
+
+  > svg {
+    background: none !important;
+    filter: none !important;
+  }
+}
