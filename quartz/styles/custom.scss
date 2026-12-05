@@ -2306,8 +2306,8 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph
   color: #514477 !important;
 }
 
-/* A fine white edge keeps sidebar text readable over every
-   colour of the rainbow without turning the lettering white. */
+/* Keep a subtle white edge on sidebar text only.
+   Do not apply text strokes or shadows to icon buttons. */
 #quartz-body .sidebar.right h1,
 #quartz-body .sidebar.right h2,
 #quartz-body .sidebar.right h3,
@@ -2319,25 +2319,20 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph
 #quartz-body .sidebar.right summary,
 #quartz-body .sidebar.right label,
 #quartz-body .sidebar.right a,
-#quartz-body .sidebar.right button,
 #quartz-body .sidebar.right .toc-header {
-  -webkit-text-stroke: .35px rgba(255, 255, 255, .96);
+  -webkit-text-stroke: .25px rgba(255, 255, 255, .9);
   paint-order: stroke fill;
-  text-shadow:
-    0 0 2px rgba(255, 255, 255, .98),
-    0 1px 3px rgba(255, 255, 255, .78) !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .65) !important;
 }
 
-/* Make the headings slightly stronger while preserving the
-   existing lavender text colour. */
+/* Keep the heading colour crisp without adding a heavy outline. */
 #quartz-body .sidebar.right h3,
 #quartz-body .sidebar.right .toc-header {
   color: #514477 !important;
-  -webkit-text-stroke: .5px #fff;
+  -webkit-text-stroke: .25px rgba(255, 255, 255, .9);
 }
 
-/* The graph is drawn on canvas; keep its labels crisp and use
-   a pale halo around the graph's muted-violet label colour. */
+/* Graph labels are rasterised by the canvas renderer. */
 #quartz-body .sidebar.right .graph-view.color-text {
   color: #514477 !important;
 }
@@ -2397,45 +2392,35 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
   }
 }
 
-/* Make the Graph View / global graph icon solid black. */
+/* Keep each plugin icon as a single filled shape.
+   Remove the added SVG strokes, filters and text effects that created a
+   doubled/outlined appearance. */
 #quartz-body .sidebar.right .graph .global-graph-icon {
   color: #000 !important;
-  fill: #000 !important;
   opacity: 1 !important;
+  filter: none !important;
   text-shadow: none !important;
-  -webkit-text-stroke: 0 transparent !important;
+  -webkit-text-stroke: 0 !important;
 }
 
 #quartz-body .sidebar.right .graph .global-graph-icon svg,
 #quartz-body .sidebar.right .graph .global-graph-icon svg path {
   color: #000 !important;
   fill: #000 !important;
+  stroke: none !important;
+  filter: none !important;
+  text-shadow: none !important;
 }
 
-
-/* FORCE GRAPH-VIEW CONTROL ICON TO BLACK.
-   Cover the button, its icon wrapper, SVG shapes and strokes;
-   do not affect the graph network canvas itself. */
-#quartz-body .sidebar.right .graph button.global-graph-icon,
-#quartz-body .sidebar.right .graph .global-graph-icon,
-#quartz-body .sidebar.right .graph .global-graph-icon *,
-#quartz-body .sidebar.right .graph .global-graph-icon svg,
-#quartz-body .sidebar.right .graph .global-graph-icon svg *,
-#quartz-body .sidebar.right .graph button[aria-label*="Graph"],
-#quartz-body .sidebar.right .graph button[title*="Graph"] {
-  color: #000000 !important;
-  fill: #000000 !important;
-  stroke: #000000 !important;
-  opacity: 1 !important;
-  filter: brightness(0) !important;
-  -webkit-text-fill-color: #000000 !important;
+#quartz-body .sidebar.left .readermode,
+#quartz-body .sidebar.left .readermode .readerIcon,
+#quartz-body .sidebar.left .readermode .readerIcon * {
+  filter: none !important;
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
 }
 
-#quartz-body .sidebar.right .graph .global-graph-icon svg *,
-#quartz-body .sidebar.right .graph button[aria-label*="Graph"] svg *,
-#quartz-body .sidebar.right .graph button[title*="Graph"] svg * {
-  fill: #000000 !important;
-  stroke: #000000 !important;
+#quartz-body .sidebar.left .readermode .readerIcon,
+#quartz-body .sidebar.left .readermode .readerIcon * {
+  stroke: none !important;
 }
