@@ -169,14 +169,25 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
         window.requestAnimationFrame(() => {
           queued = false;
 
-          const graph = dedupe("#quartz-body .graph", (element) =>
-            Boolean(element.closest("#quartz-body .sidebar.right"))
+          // Deduplicate the actual icon buttons as well as their component
+          // wrappers. This catches repeated controls even when a responsive
+          // wrapper places them outside the expected sidebar element.
+          const graph = dedupe(".graph", (element) =>
+            Boolean(element.closest(".sidebar.right"))
           );
           cleanGraphCanvas(graph);
 
-          const readerButton = dedupe(".readermode", (element) =>
-            Boolean(element.closest("#quartz-body .sidebar.left"))
+          dedupe(".global-graph-icon", (element) =>
+            Boolean(element.closest(".sidebar.right"))
           );
+
+          const readerButton = dedupe(".readermode", (element) =>
+            Boolean(element.closest(".sidebar.left"))
+          );
+          dedupe("svg.readerIcon", (element) =>
+            Boolean(element.closest(".sidebar.left"))
+          );
+
           if (readerButton) {
             const icons = readerButton.querySelectorAll("svg.readerIcon");
             icons.forEach((icon, index) => {
