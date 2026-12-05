@@ -2169,3 +2169,128 @@ html[data-color-mode="cream"] #quartz-body .sidebar.right {
   border: 1px solid #d8c4ed !important;
   box-sizing: border-box !important;
 }
+
+
+/* ==========================================================
+   RIGHT SIDEBAR + GRAPH: PASTEL LAVENDER COLOUR TREATMENT
+   Keep the rainbow image visible underneath the graph and
+   sidebar sections; avoid opaque panels over the artwork.
+   ========================================================== */
+
+/* The right sidebar retains its existing rainbow background image. */
+#quartz-body > .sidebar.right,
+#quartz-body .sidebar.right {
+  color: #514477 !important;
+  border: 1px solid #d8c4ed !important;
+  box-sizing: border-box !important;
+}
+
+/* Local graph panel: translucent enough for the rainbow to show through. */
+#quartz-body .sidebar.right .graph {
+  color: #514477 !important;
+  background: rgba(255, 255, 255, .14) !important;
+  background-image: none !important;
+  border: 1px solid rgba(216, 196, 237, .78) !important;
+  padding: .7rem !important;
+  box-sizing: border-box !important;
+}
+
+#quartz-body .sidebar.right .graph > h3 {
+  color: #514477 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .72);
+}
+
+#quartz-body .sidebar.right .graph > .graph-outer {
+  background: rgba(255, 255, 255, .12) !important;
+  background-color: rgba(255, 255, 255, .12) !important;
+  border: 1px solid rgba(196, 169, 222, .92) !important;
+  border-radius: 5px !important;
+}
+
+#quartz-body .sidebar.right .graph .graph-container,
+#quartz-body .sidebar.right .graph .graph-container canvas {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* The graph renderer reads these six colour classes for nodes,
+   focused nodes, tag nodes, links, highlighted links and labels. */
+#quartz-body .sidebar.right .graph-view.color-fill {
+  color: #91afd5 !important;
+}
+#quartz-body .sidebar.right .graph-view.color-fill-focused {
+  color: #b58ed4 !important;
+}
+#quartz-body .sidebar.right .graph-view.color-fill-tag {
+  color: #8fc7b5 !important;
+}
+#quartz-body .sidebar.right .graph-view.color-line {
+  color: #d2c1e6 !important;
+}
+#quartz-body .sidebar.right .graph-view.color-line-highlight {
+  color: #9877b8 !important;
+}
+#quartz-body .sidebar.right .graph-view.color-text {
+  color: #514477 !important;
+}
+
+/* Keep graph controls coordinated with the pastel sidebar palette. */
+#quartz-body .sidebar.right .graph .global-graph-icon {
+  color: #67528e !important;
+  background: rgba(255, 255, 255, .34) !important;
+  border: 1px solid rgba(216, 196, 237, .72) !important;
+  opacity: .92 !important;
+}
+#quartz-body .sidebar.right .graph .global-graph-icon:hover,
+#quartz-body .sidebar.right .graph .global-graph-icon:focus-visible {
+  background: rgba(235, 224, 247, .72) !important;
+}
+
+/* TOC and backlinks stay transparent, preserving the rainbow behind them. */
+#quartz-body .sidebar.right .toc,
+#quartz-body .sidebar.right .toc-content,
+#quartz-body .sidebar.right .backlinks,
+#quartz-body .sidebar.right .backlinks ul {
+  background: rgba(255, 255, 255, .10) !important;
+  background-image: none !important;
+  color: #514477 !important;
+  border-color: rgba(216, 196, 237, .65) !important;
+}
+#quartz-body .sidebar.right .toc h3,
+#quartz-body .sidebar.right .backlinks h3,
+#quartz-body .sidebar.right .toc-header,
+#quartz-body .sidebar.right .backlinks > h3 {
+  color: #514477 !important;
+}
+#quartz-body .sidebar.right .toc a,
+#quartz-body .sidebar.right .backlinks a {
+  color: #5d4a82 !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .82);
+}
+
+/* Global graph overlay: a soft frosted lavender, not a solid white box. */
+#quartz-body .sidebar.right .graph > .global-graph-outer.active {
+  background: rgba(231, 221, 244, .34) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+#quartz-body .sidebar.right .graph > .global-graph-outer > .global-graph-container {
+  background: rgba(250, 247, 255, .84) !important;
+  background-color: rgba(250, 247, 255, .84) !important;
+  background-image: none !important;
+  border: 1px solid #cdb7e3 !important;
+  box-shadow: 0 18px 55px rgba(75, 55, 103, .20) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph-outer.active {
+  background: rgba(215, 196, 164, .30) !important;
+}
+html[data-color-mode="cream"] #quartz-body .sidebar.right .graph > .global-graph-outer > .global-graph-container {
+  background: rgba(255, 249, 237, .86) !important;
+  background-color: rgba(255, 249, 237, .86) !important;
+  border-color: #d9c7a7 !important;
+  box-shadow: 0 18px 55px rgba(76, 58, 32, .18) !important;
+}
