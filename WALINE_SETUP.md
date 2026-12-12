@@ -67,7 +67,7 @@ Do not put database credentials or Waline server secrets in the website reposito
 
 - Pastel pink, peach, yellow, mint, sky blue, lavender and violet styling.
 - Source Serif 4 body text and Nunito controls, matching Tawny Flor.
-- Original 8-bit style flower, heart, star, sparkle, rainbow and bunny emoji images are served from `/static/waline-emoji/`.
+- Original smooth vector flower, heart, star, sparkle, rainbow, bunny, cat, mushroom, coffee, moon, leaf and peach emoji images are served from `/static/waline-emoji/`.
 - Guest posting: no visitor login required and no email field required.
 - New comments publish immediately when `COMMENT_AUDIT=false`; Akismet spam detection, a gentler 5-second per-IP rate limit, and duplicate-comment detection remain enabled.
 - Each Quartz page has its own comment thread, using the current page path. Quartz SPA navigation updates the Waline instance without a full reload.
