@@ -356,14 +356,8 @@ function mountWalinePage(target, path, page, draft = null) {
     commentSorting: state.commentSort || "latest",
     pageSize: 10,
     placeholder: "Leave a kind little note. Be gentle and keep it friendly ♡",
-    emoji: [{
-      name: "Tawny Flor Pixel",
-      folder: "https://tawnyflor.neocities.org/static/waline-emoji/",
-      prefix: "tf_",
-      type: "svg",
-      icon: "flower",
-      items: ["flower", "heart", "star", "sparkle", "rainbow", "bunny", "cat", "mushroom", "coffee", "moon", "leaf", "peach"],
-    }],
+    // No custom emoji option: Waline falls back to its own default emoji
+    // preset, which has higher quality artwork than the old pixel set.
     // au by KDDI Type F (2012) reaction artwork.
     reaction: [
       "https://em-content.zobj.net/source/au-kddi/190/sparkles_2728.png",
