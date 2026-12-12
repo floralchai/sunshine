@@ -1360,13 +1360,13 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-user img {
   object-fit: contain !important;
 }
-/* Avatars get softly rounded corners (15px). This comes after the square-corner
+/* Avatars get softly rounded corners. This comes after the square-corner
    override above so it wins. */
 .waline-comments #waline-comments-mount .wl-avatar img,
 .waline-comments #waline-comments-mount img.wl-avatar,
 .waline-comments #waline-comments-mount .wl-user img,
 .waline-comments #waline-comments-mount .wl-login-info .wl-avatar > a {
-  border-radius: 15px !important;
+  border-radius: 10px !important;
 }
 .waline-comments #waline-comments-mount .wl-login-info .wl-avatar img {
   overflow: hidden !important;
