@@ -1360,6 +1360,47 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-user img {
   object-fit: contain !important;
 }
+/* Avatars get softly rounded corners (15px). This comes after the square-corner
+   override above so it wins. */
+.waline-comments #waline-comments-mount .wl-avatar img,
+.waline-comments #waline-comments-mount img.wl-avatar,
+.waline-comments #waline-comments-mount .wl-user img,
+.waline-comments #waline-comments-mount .wl-login-info .wl-avatar > a {
+  border-radius: 15px !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-avatar img {
+  overflow: hidden !important;
+}
+
+/* Logged-in block: avatar, name and log-out button stacked in one centred
+   column, with a sensible avatar size so the name no longer wraps. */
+.waline-comments #waline-comments-mount .wl-login-info {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: .4rem !important;
+  width: 5rem !important;
+  max-width: 5rem !important;
+  margin: 0 .75rem .5rem 0 !important;
+  text-align: center !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-avatar img {
+  display: block !important;
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+  max-width: 3.5rem !important;
+  object-fit: cover !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-login-nick {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.25;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-logout-btn {
+  margin: 0 !important;
+}
+
 `
 
 WalineComments.afterDOMLoaded = walineClientScript
