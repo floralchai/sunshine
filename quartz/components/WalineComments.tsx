@@ -1366,7 +1366,7 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount img.wl-avatar,
 .waline-comments #waline-comments-mount .wl-user img,
 .waline-comments #waline-comments-mount .wl-login-info .wl-avatar > a {
-  border-radius: 10px !important;
+  border-radius: 5px !important;
 }
 .waline-comments #waline-comments-mount .wl-login-info .wl-avatar img {
   overflow: hidden !important;
@@ -1431,7 +1431,6 @@ WalineComments.css = `
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: flex-end !important;
-  gap: .4rem !important;
 }
 .waline-comments #waline-comments-mount .wl-comment-status .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.wl-approved,
@@ -1443,7 +1442,10 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
   margin-inline-start: .4rem !important;
 }
-
+.waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
+  border-left: 0 !important;
+  border-right: 0 !important
+}
 `
 
 WalineComments.afterDOMLoaded = walineClientScript
