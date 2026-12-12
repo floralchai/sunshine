@@ -27,10 +27,11 @@ The left-hand explorer lists published pages. The navigation bar above provides 
 
 ## Link my button
 
-Feel free to link my button to your site!
+Feel free to link my button to your site! You can also link my main site
 
 ![tawnyflor-button](tawnyflor-button-1.png)
 
+```<a href=""><img 
 ---
 
 *Thanks for visiting!*
