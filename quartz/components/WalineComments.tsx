@@ -1401,6 +1401,49 @@ WalineComments.css = `
   margin: 0 !important;
 }
 
+/* Avatars: no background fill behind the image. The box is sized to the
+   avatar exactly, so the badge sits on its true bottom-right corner. */
+.waline-comments #waline-comments-mount .wl-avatar img,
+.waline-comments #waline-comments-mount img.wl-avatar,
+.waline-comments #waline-comments-mount .wl-user img,
+.waline-comments #waline-comments-mount .wl-user {
+  background: none !important;
+  background-color: transparent !important;
+}
+.waline-comments #waline-comments-mount .wl-card-item .wl-user {
+  box-sizing: border-box !important;
+}
+.waline-comments #waline-comments-mount .wl-card-item .wl-user img {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.waline-comments #waline-comments-mount .wl-card-item .wl-user > svg,
+.waline-comments #waline-comments-mount .wl-card-item .wl-user .verified-icon {
+  right: -5px !important;
+  bottom: -5px !important;
+  border-radius: 50% !important;
+}
+
+/* A little room between Approved, Waiting and Spam. */
+.waline-comments #waline-comments-mount .wl-comment-status {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: .4rem !important;
+}
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn,
+.waline-comments #waline-comments-mount .wl-btn.wl-approved,
+.waline-comments #waline-comments-mount .wl-btn.wl-waiting,
+.waline-comments #waline-comments-mount .wl-btn.wl-spam {
+  margin: 0 !important;
+}
+.waline-comments #waline-comments-mount .wl-btn.wl-approved + .wl-btn,
+.waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
+  margin-inline-start: .4rem !important;
+}
+
 `
 
 WalineComments.afterDOMLoaded = walineClientScript
