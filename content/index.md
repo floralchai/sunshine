@@ -25,15 +25,15 @@ This website is built with **Obsidian and Quartz**, with a Wikipedia inspired la
 
 The left-hand explorer lists published pages. The navigation bar above provides quick links to the main sections. As more notes are published from the Portfolio folder, they can appear in the explorer automatically. This website is like a little blog for me to express as free as I can. I would also share my tutorials here, just maybe?
 
-## Link my button
+## Link my buttons
 
 Feel free to link my button to your site! You can also link my main site. Host the image of the button to your site by the way!
 
-![tawnyflor-button](tawnyflor-button-1.png) ![floralchai-button](mybutton1.png) ![floralchai-button2](mybutton2.png) 
+![tawnyflor-button](tawnyflor-button-1.png) 
+`<a href="https://tawnyflor.neocities.org"><img src="IMGLINK"></a>`
 
-``<a href="https://tawnyflor.neocities.org"><img src="IMGLINK"></a>`
-``<a href="https://floralchai.github.io/24/"><img src="IMGLINK"></a>`
-
+![floralchai-button](mybutton1.png) ![floralchai-button2](mybutton2.png) 
+`<a href="https://floralchai.github.io/24/"><img src="IMGLINK"></a>`
 
 ---
 
