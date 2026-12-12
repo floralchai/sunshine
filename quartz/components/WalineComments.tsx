@@ -350,7 +350,7 @@ function mountWalinePage(target, path, page, draft = null) {
     path,
     lang: "en",
     dark: false,
-    login: "disable",
+    login: "enable",
     meta: ["nick", "mail", "link"],
     requiredMeta: ["nick"],
     commentSorting: state.commentSort || "latest",
@@ -699,6 +699,11 @@ const WalineComments: QuartzComponent = (_props: QuartzComponentProps) => {
         <>
           <p class="waline-loading-status" role="status" aria-live="polite" hidden></p>
           <div id="waline-comments-mount" />
+          <p class="waline-login-note">
+            <strong>About logging in:</strong> the Login button is only for Flora, the site owner.
+            When I'm logged in, my replies show an orange star badge so you know they're really from me.
+            You don't need an account. Just write a nickname and your message and press Submit.
+          </p>
         </>
       ) : (
         <div class="waline-setup-notice" role="status">
@@ -1219,6 +1224,94 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount:hover * {
   transition: none !important;
   animation: none !important;
+}
+
+/* Optional admin login. Logged-in row: avatar, name, then a small square
+   log-out button, all on one line. */
+.waline-comments #waline-comments-mount .wl-login-info {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: .5rem !important;
+  max-width: 100% !important;
+  margin: 0 0 .75rem !important;
+  text-align: left !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-avatar {
+  display: contents !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-avatar > a {
+  order: 1;
+  display: block;
+  line-height: 0;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-login-nick {
+  order: 2;
+  font-weight: 700;
+  font-size: .85rem;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-logout-btn {
+  position: static !important;
+  order: 3;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1.6rem !important;
+  height: 1.6rem !important;
+  min-width: 1.6rem !important;
+  margin: 0 0 0 .15rem !important;
+  padding: 0 !important;
+  border: 2px solid #e2d2f3 !important;
+  background: #fff8fc !important;
+  color: #81708f !important;
+  cursor: pointer;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-logout-btn:hover {
+  border-style: dotted !important;
+  background: #f1edff !important;
+}
+.waline-comments #waline-comments-mount .wl-login-info .wl-logout-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Admin badge: Waline offsets it from its own avatar size, which is not this
+   site's 2.7rem avatar, so it drifted on main comments and replies. Fix the
+   avatar box and pin the badge to its bottom-right corner at every level. */
+.waline-comments #waline-comments-mount .wl-card-item .wl-user {
+  position: relative !important;
+  width: 2.7rem !important;
+  height: 2.7rem !important;
+  flex: 0 0 2.7rem !important;
+}
+.waline-comments #waline-comments-mount .wl-card-item .wl-user > svg,
+.waline-comments #waline-comments-mount .wl-card-item .wl-user .verified-icon {
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  inset-inline-start: auto !important;
+  right: -4px !important;
+  bottom: -4px !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  padding: 1px !important;
+  box-sizing: content-box !important;
+  transform: none !important;
+  background: #fff !important;
+}
+
+/* Small explanation of the Login button under the comment box. */
+.waline-comments .waline-login-note {
+  margin: .75rem 0 0;
+  color: #81708f;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+.waline-comments .waline-login-note strong {
+  color: #6b5a7a;
 }
 
 @media (max-width: 640px) {
