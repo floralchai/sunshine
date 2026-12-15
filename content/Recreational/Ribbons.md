@@ -20,7 +20,8 @@ I also did a design for my assignment which is pretty near here is the design if
 - [https://canva.link/109wjctx0yjj8st](https://canva.link/109wjctx0yjj8st)
 - [https://canva.link/k92ovx2191odbrx](https://canva.link/k92ovx2191odbrx)
 
-And also got a 
+And also got a gift macaron?? Like whaaaaaaaaa. Surprised! And it also is very delicious
+![gift-macaron|300](./ribbon-flower.jpg) 
 
 And that is all? Nope, I think that after finishing all of my assignments I have to relearn it and review it also. So yeah, I'm getting my degree after college so I cannot waste any minutes or seconds. I got to do it, got to finish it.
 
