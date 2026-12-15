@@ -15,4 +15,5 @@ And so here are them if you want to take a peak of them:
 
 ![ribbon-flower|300](./ribbon-flower.jpg) ![ribbon-flower|300](./ribbon-heart.jpg)
 
-I also did a design for my assignment which is 
+I also did a design for my assignment which is pretty near here is the design if you can see it through the links wooooooooooop:
+ 
