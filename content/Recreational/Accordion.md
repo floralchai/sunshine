@@ -15,19 +15,16 @@ description: Enjoying life so much with deadlines
 ---
 
 <img width="400" src="./monika-kahl.png">
-
-> This is Monika Kahl with her accordion
+<blockquote>This is Monika Kahl with her accordion</blockquote> 
 
 Oh and today's night I also enjoyed some songs. Hurt by New Jeans and The singing in the middle of Pac Bo Forest by Pham Thu Ha. Love learning about culture is how I keen on classical and also modern music? Maybe?
 
 Rewind back to 20th November. We had fun and party in Teacher's day but still have to finished the deadlines, so yikes. But in the end I'm very contented with what I did that day. Give cookies and cakes, had a yogurt drink, helping on drawing the board. I won't show ALL the drawings but of course just a little peak for you guys here.
 
 <img width="350" src="./teacher-dot.png"> 
-
-> Yipe, smiley. Happy Teacher's day
+<blockquote>Yipe, smiley. Happy Teacher's day</blockquote>
 
 So that's the finale. In the end I'm very chill these days but also got to have finish the deadlines. That is so ass by the way :"D But really though, `20:54` in `2026-11-20` is when I'm chilling at my home inside my room because I'm a chill person AND ALSO GOT TO FINISHED MY DEADLINES.
 
 <img width="500" src="./teacher-day.png"> 
-
-> Happy Teacher's day by me and bestie group leader
+<blockquote>Happy Teacher's day by me and bestie group leader</blockquote>
