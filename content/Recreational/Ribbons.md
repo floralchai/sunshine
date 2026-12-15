@@ -11,3 +11,4 @@ description: It was so fun but also depressing
 ### 2026-12-15
 
 Few weeks ago I was doing something and that is crocheting a heart shaped charm and another one, but it turned out into a flower more and then I tied the ribbon for the rest of the loose part.
+And so here are them if you want to take a peak of them:
