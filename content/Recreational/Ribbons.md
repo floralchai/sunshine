@@ -13,7 +13,7 @@ description: It was so fun but also depressing
 Few weeks ago I was doing something and that is crocheting a heart shaped charm and another one, but it turned out into a flower more and then I tied the ribbon for the rest of the loose part.
 And so here are them if you want to take a peak of them:
 
-![ribbon-flower|300](./ribbon-flower.jpg) ![ribbon-heart|300](./ribbon-heart.jpg)
+<img width="300" src="./ribbon-flower.jpg"> <img width="300" src="./ribbon-flower.jpg"> 
 
 I also did a design for my assignment which is pretty near here is the design if you can see it through the links wooooooooooop:
 
