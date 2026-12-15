@@ -20,10 +20,10 @@ Oh and today's night I also enjoyed some songs. Hurt by New Jeans and The singin
 
 Rewind back to 20th November. We had fun and party in Teacher's day but still have to finished the deadlines, so yikes. But in the end I'm very contented with what I did that day. Give cookies and cakes, had a yogurt drink, helping on drawing the board. I won't show ALL the drawings but of course just a little peak for you guys here.
 
-<img width="300" src="./teacher-dot.png"> 
+<img width="350" src="./teacher-dot.png"> 
 > Yipe, smiley. Happy Teacher's day
 
 So that's the finale. In the end I'm very chill these days but also got to have finish the deadlines. That is so ass by the way :"D But really though, `20:54` in `2026-11-20` is when I'm chilling at my home inside my room because I'm a chill person AND ALSO GOT TO FINISHED MY DEADLINES.
 
-![428|300](teacher-day.png)
+<img width="500" src="./teacher-day.png"> 
 > Happy Teacher's day by me and bestie group leader
