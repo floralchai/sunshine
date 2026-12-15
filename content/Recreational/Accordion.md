@@ -27,4 +27,4 @@ Rewind back to 20th November. We had fun and party in Teacher's day but still ha
 So that's the finale. In the end I'm very chill these days but also got to have finish the deadlines. That is so ass by the way :"D But really though, `20:54` in `2026-11-20` is when I'm chilling at my home inside my room because I'm a chill person AND ALSO GOT TO FINISHED MY DEADLINES.
 
 <img width="500" src="./teacher-day.png"> 
-<blockquote> Happy Teacher's day by me and bestie group leader </blockquote> 
+> Happy Teacher's day by me and bestie group leader
