@@ -20,3 +20,6 @@ tags:
 - Added comment box every time you visit a page
 - New blog in the "Substitutes" file
 - Continuing with my assignment ϵ( ‘Θ’ )϶
+
+### 2026-12-18
+- New blog post on what I crochete
