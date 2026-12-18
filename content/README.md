@@ -22,4 +22,7 @@ tags:
 - Continuing with my assignment ϵ( ‘Θ’ )϶
 
 ### 2026-12-18
-- New blog post on what I crochete
+- New blog post on what I crocheted
+- Updated the Chiikawa clique on main site
+- New sitemap on main site
+- "Cream" mode for easier read
