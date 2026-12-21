@@ -15,8 +15,10 @@ enableToc: true
 
 ***Week 5***
 ## `2026-12-21`
-- What a strange day like whaaaaa, I'm ea
+- What a strange day like whaaaaat, I'm eating spaghetti today
 - I forgot about this page, almost forgot
+- Exams got delayed so I must study harder
+- I deleted a tutorial page since it's not really precise on what to do
 
 ---
 
