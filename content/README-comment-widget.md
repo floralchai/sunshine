@@ -6,7 +6,7 @@ title: Comment widget guide for Obsidian Publish
 description: This guide is not that reliable since it is only a hint for it
 ---
 
-# Obsidian Publish comment widget — installation
+# Obsidian Publish, Ayano comment widget — installation
 
 >Date: 2026-11-14
    Requirements: Old Neocities account or ==account that can pass CORS block==, git, node.js, Obsidian Publish
@@ -14,7 +14,7 @@ description: This guide is not that reliable since it is only a hint for it
 
 ## To begin
 
-You might want to follow https://virtualobserver.moe/ayano/comment-widget a.k.a. Virtual Observer tutorial **FIRST** for a comment widget if you have Obsidian Publish and an old Neocities account before 2022. For me I made my comments using prompts and Waline. My whole site is more complicated than this. You also might want to ask an AI for confused situation in the code, especially `publish.js`. So good luck! 
+You might want to follow https://virtualobserver.moe/ayano/comment-widget a.k.a. Virtual Observer tutorial **FIRST** for a comment widget if you have Obsidian Publish and an old Neocities account before 2022. For me I made my comments using prompts and Waline. My whole site is more complicated than this. You also might want to ask Google or someone good at this for confused situation in the code, especially `publish.js`. So good luck! 
 
 ## Required Publish files
 
