@@ -20,4 +20,4 @@ description: Doing this for my assignment
 
 `C – Conclusion`: State the final determination or likely outcome for the specific issue based on the analysis. Who wins or what is the legal remedy?
 
-As I'm learning this. I also watch YouTube tutorials for this kind of skill of analysis. Most of the time the AI is 
+As I'm learning this. I also watch YouTube tutorials for this kind of skill of analysis. Most of the time the AI is only for brainstorming and critical thinking. So for better use of AI, I recommend that you use it **only** for critical thinking or difficult questions that has not been answered on the web yet. For normal qu
