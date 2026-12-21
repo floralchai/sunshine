@@ -8,8 +8,8 @@ description: Doing this for my assignment
 ---
 ## 2026-11-16
 
-> Time: 09:08
-> Date: 2026-11-16
+> **Time:** 09:08 
+> **Date:** 2026-11-16
 
 ![455](IRAC%20and%20its%20four%20components.png)
 `I – Issue`: State the core legal question that must be answered to resolve the dispute or scenario. Always frame it as a specific question rather than a broad statement.
