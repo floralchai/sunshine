@@ -14,6 +14,9 @@ enableToc: true
 - Not gonna loose halfway
 
 ***Week 5***
+## `2026-12-21`
+- What a strange day like whaaaaa, I'm ea
+- I forgot about this page, almost forgot
 
 ---
 
