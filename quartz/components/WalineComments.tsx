@@ -1263,13 +1263,14 @@ WalineComments.css = `
   animation: none !important;
 }
 
-/* Sticky-note style for Waline admin buttons */
+/* ===== Override Waline admin buttons with sticky-note style ===== */
+
 .wl-admin-actions {
   display: flex !important;
   flex-wrap: nowrap !important;
-  align-items: center;
-  gap: 0.55rem !important;          /* small gap so they look like separate notes */
-  margin: 0.5rem 0;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  margin: 0.5rem 0 !important;
 }
 
 .wl-comment-status {
@@ -1279,66 +1280,72 @@ WalineComments.css = `
   padding: 0 !important;
 }
 
-/* Base sticky-note look */
-.wl-admin-actions .wl-btn {
+/* Force override of every button */
+.wl-admin-actions .wl-btn,
+.wl-admin-actions button.wl-btn,
+.wl-comment-status .wl-btn {
   margin: 0 !important;
   border: none !important;
-  border-radius: 2px 6px 4px 3px !important;   /* slightly uneven paper edges */
+  border-radius: 2px 6px 4px 3px !important;
   padding: 0.4em 0.9em !important;
-  font-weight: 600;
-  font-size: 0.9em;
+  font-weight: 600 !important;
+  font-size: 0.9em !important;
   white-space: nowrap !important;
-  line-height: 1.35;
+  line-height: 1.35 !important;
   box-shadow:
     1px 2px 4px rgba(0, 0, 0, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.4) inset;
-  transform: rotate(-1.2deg);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  cursor: pointer;
+    0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+  cursor: pointer !important;
 }
 
-/* Slight different tilt for each button so they feel natural */
-.wl-comment-status .wl-btn:nth-child(1) { transform: rotate(-1.5deg); }
-.wl-comment-status .wl-btn:nth-child(2) { transform: rotate(1.1deg); }
-.wl-comment-status .wl-btn:nth-child(3) { transform: rotate(-0.8deg); }
-.wl-admin-actions .wl-sticky          { transform: rotate(1.4deg); }
+/* Individual tilts */
+.wl-comment-status .wl-btn:nth-child(1) { transform: rotate(-1.5deg) !important; }
+.wl-comment-status .wl-btn:nth-child(2) { transform: rotate(1.1deg) !important; }
+.wl-comment-status .wl-btn:nth-child(3) { transform: rotate(-0.8deg) !important; }
+.wl-admin-actions .wl-sticky            { transform: rotate(1.4deg) !important; }
 
-/* Soft pastel sticky-note colors (matching your image) */
-.wl-admin-actions .wl-approved {
-  background: #ffd6e7 !important;   /* soft pink */
+/* Pastel sticky-note colors */
+.wl-admin-actions .wl-approved,
+.wl-admin-actions button.wl-approved {
+  background: #ffd6e7 !important;
   color: #9b3a6b !important;
 }
 
-.wl-admin-actions .wl-waiting {
-  background: #d4f5d8 !important;   /* soft mint green */
+.wl-admin-actions .wl-waiting,
+.wl-admin-actions button.wl-waiting {
+  background: #d4f5d8 !important;
   color: #2f6b3a !important;
 }
 
-.wl-admin-actions .wl-spam {
-  background: #d6e8ff !important;   /* soft blue */
+.wl-admin-actions .wl-spam,
+.wl-admin-actions button.wl-spam {
+  background: #d6e8ff !important;
   color: #2a4f8f !important;
 }
 
-.wl-admin-actions .wl-sticky {
-  background: #ffe8c2 !important;   /* soft peach / orange */
+.wl-admin-actions .wl-sticky,
+.wl-admin-actions button.wl-sticky {
+  background: #ffe8c2 !important;
   color: #8a5a1a !important;
 }
 
-/* Hover – lift the note a little */
+/* Hover effect */
 .wl-admin-actions .wl-btn:hover {
   transform: rotate(0deg) translateY(-2px) !important;
   box-shadow:
     2px 5px 10px rgba(0, 0, 0, 0.15),
-    0 1px 0 rgba(255, 255, 255, 0.5) inset;
+    0 1px 0 rgba(255, 255, 255, 0.5) inset !important;
 }
 
-/* Disabled / current status – keep it flat */
+/* Disabled state */
 .wl-admin-actions .wl-btn:disabled {
-  opacity: 0.75;
+  opacity: 0.75 !important;
   transform: none !important;
-  cursor: default;
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: default !important;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08) !important;
 }
+
 /* End of sticky-note style for Waline admin buttons */
 
 
