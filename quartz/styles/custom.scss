@@ -311,6 +311,43 @@ img{max-width:100%;height:auto}.callout{border-radius:3px;border-left-width:4px}
   }
 }
 
+/* Filter button group: Approved / Waiting / Spam / Sticky */
+.filter-buttons {
+  display: flex;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.filter-buttons button {
+  margin: 0;
+  border: 1px solid #c4b5e0;
+  border-radius: 0;
+  padding: 0.4em 0.9em;
+  background: #f8f4ff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-buttons button:not(:last-child) {
+  border-right: none;
+}
+
+.filter-buttons button:first-child {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.filter-buttons button:last-child {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.filter-buttons button.active {
+  background: #e8d9ff;
+  font-weight: 600;
+}
+
 /* Tags displayed beneath article metadata in the rainbow theme. */
 .tags,
 .tag-list,
