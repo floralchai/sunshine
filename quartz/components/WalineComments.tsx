@@ -1263,6 +1263,54 @@ WalineComments.css = `
   animation: none !important;
 }
 
+/* Make the whole admin action row one continuous line */
+.wl-admin-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 0 !important;
+  margin: 0.4rem 0;
+}
+
+/* The three status buttons are inside this span */
+.wl-comment-status {
+  display: flex !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Shared button look */
+.wl-admin-actions .wl-btn {
+  margin: 0 !important;
+  border: 1px solid #c4b5e0 !important;
+  border-radius: 0 !important;
+  padding: 0.35em 0.75em !important;
+  background: #f8f4ff !important;
+  white-space: nowrap !important;
+  line-height: 1.4;
+}
+
+/* Remove right border between the three status buttons */
+.wl-comment-status .wl-btn:not(:last-child) {
+  border-right: none !important;
+}
+
+/* Join Sticky to the group (no left border so it shares the border) */
+.wl-admin-actions .wl-sticky {
+  border-left: none !important;
+}
+
+/* Optional: round the outer corners of the whole group */
+.wl-comment-status .wl-btn:first-child {
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+}
+.wl-admin-actions .wl-sticky {
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+  
 /* Optional admin login. Logged-in row: avatar, name, then a small square
    log-out button, all on one line. */
 .waline-comments #waline-comments-mount .wl-login-info {
