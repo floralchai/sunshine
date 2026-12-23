@@ -367,6 +367,7 @@ function mountWalinePage(target, path, page, draft = null) {
       "https://em-content.zobj.net/source/au-kddi/190/face-with-tears-of-joy_1f602.png",
     ],
     locale: {
+      login: "Login",
       refresh: "",
       reactionTitle: "How does this page make you feel?",
       reaction0: "Superb",
@@ -645,6 +646,47 @@ function scheduleWalineMount() {
   }
 }
 
+// On phones, Waline's Login button leaves this page, and only the admin account
+// is sent back. Open sign-in in a separate window instead, so everyone stays
+// here and returns to the comment box.
+if (!state.loginClickHandler) {
+  state.loginClickHandler = (event) => {
+    const button = event.target instanceof Element
+      ? event.target.closest("#waline-comments-mount button.wl-btn")
+      : null;
+    if (!button || button.textContent.trim() !== "Login") return;
+
+    state.loginWindow = window.open(serverURL + "/ui/login?lng=en", "_blank", "width=1024,height=600");
+    if (!state.loginWindow) return; // Window blocked: leave Waline's own behaviour.
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  document.addEventListener("click", state.loginClickHandler, true);
+
+  window.addEventListener("message", (event) => {
+    if (!state.loginWindow || event.source !== state.loginWindow) return;
+    if (event.origin !== new URL(serverURL).origin) return;
+    const user = event.data?.type === "userInfo" ? event.data.data : null;
+    if (!user?.token) return;
+
+    const saved = JSON.stringify(user);
+    localStorage.setItem("WALINE_USER", saved);
+    // Tell Waline, already running on this page, that the user changed.
+    window.dispatchEvent(new StorageEvent("storage", {
+      key: "WALINE_USER", newValue: saved, storageArea: localStorage,
+    }));
+    state.loginWindow.close();
+    state.loginWindow = null;
+
+    setTimeout(() => {
+      const textarea = state.target?.querySelector("textarea");
+      textarea?.scrollIntoView({ block: "center" });
+      textarea?.focus({ preventScroll: true });
+    }, 300);
+  });
+}
+
 // Quartz fires "prenav" before it morphs the current page's DOM. Destroy
 // Waline at this point, rather than waiting until the next page has replaced
 // the mount element. This prevents stale forms, comment lists, observers and
@@ -694,9 +736,10 @@ const WalineComments: QuartzComponent = (_props: QuartzComponentProps) => {
           <p class="waline-loading-status" role="status" aria-live="polite" hidden></p>
           <div id="waline-comments-mount" />
           <p class="waline-login-note">
-            <strong>About logging in:</strong> the Login button is only for Flora, the site owner.
-            When I'm logged in, my replies show an orange star badge so you know they're really from me.
-            You don't need an account. Just write a nickname and your message and press Submit.
+            <strong>About logging in:</strong> logging in is optional, and anyone can do it.
+            Press Login, then register an account or use one of the sign-in options shown there.
+            You can also skip it: just write a nickname and your message and press Submit.
+            Replies with an orange star badge are from me, Flora.
           </p>
         </>
       ) : (
