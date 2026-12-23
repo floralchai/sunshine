@@ -2497,36 +2497,51 @@ button.wl-sticky {
   box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.1) !important;
 }
 
-/* Keep Waline moderation buttons on the same palette as the regular comment buttons.
-   Preserve the existing sticky-note layout/tilt, but remove the per-action colours. */
+/* Pastel sticky-note colours for each Waline moderation action.
+   Keep the existing note shape, tape, spacing and tilt; only colour each action. */
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-approved,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved {
+  background: linear-gradient(160deg, #fff0f5, #f9dce8) !important;
+  color: #8c526b !important;
+}
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-waiting,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting {
+  background: linear-gradient(160deg, #f5f8df, #e7efc6) !important;
+  color: #687546 !important;
+}
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-spam,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam {
+  background: linear-gradient(160deg, #edf4ff, #dceaff) !important;
+  color: #536f9d !important;
+}
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-sticky,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam,
 .waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-sticky {
-  background: #fff0f5 !important;
-  color: #806493 !important;
+  background: linear-gradient(160deg, #fff3dc, #ffe6c2) !important;
+  color: #8a6841 !important;
 }
 
+/* Slightly deeper versions of each pastel on hover/focus. */
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-approved:hover,
-.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-waiting:hover,
-.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-spam:hover,
-.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-sticky:hover,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved:hover,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting:hover,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam:hover,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-sticky:hover,
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-approved:focus-visible,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved:hover,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved:focus-visible {
+  background: linear-gradient(160deg, #fce3ec, #f4cbdc) !important;
+}
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-waiting:hover,
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-waiting:focus-visible,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting:hover,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting:focus-visible {
+  background: linear-gradient(160deg, #edf2d2, #dce8b5) !important;
+}
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-spam:hover,
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-spam:focus-visible,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam:hover,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam:focus-visible {
+  background: linear-gradient(160deg, #e0ecff, #cbdfff) !important;
+}
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-sticky:hover,
 .waline-comments #waline-comments-mount .wl-admin-actions .wl-btn.wl-sticky:focus-visible,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-approved:focus-visible,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-waiting:focus-visible,
-.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-spam:focus-visible,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-sticky:hover,
 .waline-comments #waline-comments-mount .wl-comment-status .wl-btn.wl-sticky:focus-visible {
-  background: #e2f1ff !important;
-  color: #76558f !important;
+  background: linear-gradient(160deg, #ffecd0, #f8d8ad) !important;
 }
