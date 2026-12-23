@@ -1280,24 +1280,6 @@ WalineComments.css = `
   padding: 0 !important;
 }
 
-/* Force override of every button */
-
-.wl-comment-status .wl-btn {
-  margin: 0 !important;
-  border: none !important;
-  border-radius: 2px 6px 4px 3px !important;
-  padding: 0.4em 0.9em !important;
-  font-weight: 600 !important;
-  font-size: 0.9em !important;
-  white-space: nowrap !important;
-  line-height: 1.35 !important;
-  box-shadow:
-    1px 2px 4px rgba(0, 0, 0, 0.12),
-    0 1px 0 rgba(255, 255, 255, 0.4) inset !important;
-  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
-  cursor: pointer !important;
-}
-
 /* Individual tilts */
 .wl-comment-status .wl-btn:nth-child(1) { transform: rotate(-1.5deg) !important; }
 .wl-comment-status .wl-btn:nth-child(2) { transform: rotate(1.1deg) !important; }
