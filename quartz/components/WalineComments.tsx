@@ -1263,66 +1263,85 @@ WalineComments.css = `
   animation: none !important;
 }
 
-/* Make the whole admin action row one continuous line */
+/* Sticky-note style for Waline admin buttons */
 .wl-admin-actions {
   display: flex !important;
   flex-wrap: nowrap !important;
   align-items: center;
-  gap: 0 !important;
-  margin: 0.4rem 0;
+  gap: 0.55rem !important;          /* small gap so they look like separate notes */
+  margin: 0.5rem 0;
 }
 
-/* The three status buttons are inside this span */
 .wl-comment-status {
   display: flex !important;
-  gap: 0 !important;
+  gap: 0.55rem !important;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-/* Shared button look */
+/* Base sticky-note look */
 .wl-admin-actions .wl-btn {
   margin: 0 !important;
-  border: 1px solid #c4b5e0 !important;
-  border-radius: 0 !important;
-  padding: 0.35em 0.75em !important;
-  background: #f8f4ff !important;
+  border: none !important;
+  border-radius: 2px 6px 4px 3px !important;   /* slightly uneven paper edges */
+  padding: 0.4em 0.9em !important;
+  font-weight: 600;
+  font-size: 0.9em;
   white-space: nowrap !important;
-  line-height: 1.4;
+  line-height: 1.35;
+  box-shadow:
+    1px 2px 4px rgba(0, 0, 0, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.4) inset;
+  transform: rotate(-1.2deg);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
 }
 
-/* Remove right border from every button by default */
-.wl-admin-actions .wl-btn {
-  border-right: none !important;
+/* Slight different tilt for each button so they feel natural */
+.wl-comment-status .wl-btn:nth-child(1) { transform: rotate(-1.5deg); }
+.wl-comment-status .wl-btn:nth-child(2) { transform: rotate(1.1deg); }
+.wl-comment-status .wl-btn:nth-child(3) { transform: rotate(-0.8deg); }
+.wl-admin-actions .wl-sticky          { transform: rotate(1.4deg); }
+
+/* Soft pastel sticky-note colors (matching your image) */
+.wl-admin-actions .wl-approved {
+  background: #ffd6e7 !important;   /* soft pink */
+  color: #9b3a6b !important;
 }
 
-/* Restore right border only on the very last button of the whole group */
-.wl-admin-actions .wl-btn:last-of-type {
-  border-right: 1px solid #c4b5e0 !important;
+.wl-admin-actions .wl-waiting {
+  background: #d4f5d8 !important;   /* soft mint green */
+  color: #2f6b3a !important;
 }
 
-/* Also handle the case when Sticky is missing:
-   the last status button should get the right border */
-.wl-comment-status .wl-btn:last-child {
-  border-right: 1px solid #c4b5e0 !important;
+.wl-admin-actions .wl-spam {
+  background: #d6e8ff !important;   /* soft blue */
+  color: #2a4f8f !important;
 }
 
-/* Join Sticky cleanly (no left border) when it exists */
 .wl-admin-actions .wl-sticky {
-  border-left: none !important;
+  background: #ffe8c2 !important;   /* soft peach / orange */
+  color: #8a5a1a !important;
 }
 
-/* Optional: round the outer corners of the whole group */
-.wl-comment-status .wl-btn:first-child {
-  border-top-left-radius: 6px !important;
-  border-bottom-left-radius: 6px !important;
+/* Hover – lift the note a little */
+.wl-admin-actions .wl-btn:hover {
+  transform: rotate(0deg) translateY(-2px) !important;
+  box-shadow:
+    2px 5px 10px rgba(0, 0, 0, 0.15),
+    0 1px 0 rgba(255, 255, 255, 0.5) inset;
 }
 
-.wl-admin-actions .wl-btn:last-of-type {
-  border-top-right-radius: 6px !important;
-  border-bottom-right-radius: 6px !important;
+/* Disabled / current status – keep it flat */
+.wl-admin-actions .wl-btn:disabled {
+  opacity: 0.75;
+  transform: none !important;
+  cursor: default;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08);
 }
-  
+/* End of sticky-note style for Waline admin buttons */
+
+
 /* Optional admin login. Logged-in row: avatar, name, then a small square
    log-out button, all on one line. */
 .waline-comments #waline-comments-mount .wl-login-info {
