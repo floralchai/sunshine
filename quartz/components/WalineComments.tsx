@@ -1002,10 +1002,10 @@ WalineComments.css = `
 }
 .waline-comments #waline-comments-mount .waline-page-button {
   min-width: 2.25rem;
-  padding: .4rem .55rem !important;
-  border: 1.5px solid #d9c9ed !important;
-  background: #f8f3ff !important;
-  color: #684c8a !important;
+  padding: .4rem .55rem;
+  border: 1.5px solid #d9c9ed;
+  background: #f8f3ff;
+  color: #684c8a;
   cursor: pointer;
   font-family: monospace;
   font-size: .9rem;
