@@ -1468,13 +1468,13 @@ WalineComments.css = `
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: flex-end !important;
-  gap: .4rem !important;
 }
 .waline-comments #waline-comments-mount .wl-comment-status .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.wl-approved,
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting,
 .waline-comments #waline-comments-mount .wl-btn.wl-spam {
   margin: 0 !important;
+  border-right: 0 !important;
 }
 .waline-comments #waline-comments-mount .wl-btn.wl-approved + .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
