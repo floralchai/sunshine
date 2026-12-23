@@ -311,49 +311,6 @@ img{max-width:100%;height:auto}.callout{border-radius:3px;border-left-width:4px}
   }
 }
 
-/* Force Approved / Waiting / Spam / Sticky onto one line */
-.filter-buttons {
-  display: flex !important;
-  flex-wrap: nowrap !important;   /* never wrap */
-  gap: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: max-content;             /* let the group be only as wide as the buttons */
-  max-width: 100%;
-  overflow-x: auto;               /* just in case the screen is very narrow */
-}
-
-.filter-buttons button {
-  flex: 0 0 auto;                 /* don’t shrink or grow */
-  margin: 0 !important;
-  border: 1px solid #c4b5e0;
-  border-radius: 0;
-  padding: 0.4em 0.9em;
-  background: #f8f4ff;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-/* remove right border on the first three so they share borders cleanly */
-.filter-buttons button:not(:last-child) {
-  border-right: none !important;
-}
-
-/* optional rounded ends of the whole group */
-.filter-buttons button:first-child {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
-}
-.filter-buttons button:last-child {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-}
-
-.filter-buttons button.active {
-  background: #e8d9ff;
-  font-weight: 600;
-}
-
 /* Tags displayed beneath article metadata in the rainbow theme. */
 .tags,
 .tag-list,

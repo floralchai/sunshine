@@ -1291,12 +1291,23 @@ WalineComments.css = `
   line-height: 1.4;
 }
 
-/* Remove right border between the three status buttons */
-.wl-comment-status .wl-btn:not(:last-child) {
+/* Remove right border from every button by default */
+.wl-admin-actions .wl-btn {
   border-right: none !important;
 }
 
-/* Join Sticky to the group (no left border so it shares the border) */
+/* Restore right border only on the very last button of the whole group */
+.wl-admin-actions .wl-btn:last-of-type {
+  border-right: 1px solid #c4b5e0 !important;
+}
+
+/* Also handle the case when Sticky is missing:
+   the last status button should get the right border */
+.wl-comment-status .wl-btn:last-child {
+  border-right: 1px solid #c4b5e0 !important;
+}
+
+/* Join Sticky cleanly (no left border) when it exists */
 .wl-admin-actions .wl-sticky {
   border-left: none !important;
 }
@@ -1306,7 +1317,8 @@ WalineComments.css = `
   border-top-left-radius: 6px !important;
   border-bottom-left-radius: 6px !important;
 }
-.wl-admin-actions .wl-sticky {
+
+.wl-admin-actions .wl-btn:last-of-type {
   border-top-right-radius: 6px !important;
   border-bottom-right-radius: 6px !important;
 }
