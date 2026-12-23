@@ -656,7 +656,7 @@ if (!state.loginClickHandler) {
       : null;
     if (!button || button.textContent.trim() !== "Login") return;
 
-    state.loginWindow = window.open(serverURL + "/ui/login?lng=en", "_blank", "width=1024,height=600");
+    state.loginWindow = window.open(serverURL + "/ui/login?lng=en&back=" + encodeURIComponent(location.href), "_blank", "width=1024,height=600");
     if (!state.loginWindow) return; // Window blocked: leave Waline's own behaviour.
 
     event.preventDefault();
