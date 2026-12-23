@@ -1478,7 +1478,7 @@ WalineComments.css = `
 }
 .waline-comments #waline-comments-mount .wl-btn.wl-approved + .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
-  margin-inline-start: .4rem !important;
+  margin-inline-start: 0 !important;
 }
 
 `
