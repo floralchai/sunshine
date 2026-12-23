@@ -1281,8 +1281,7 @@ WalineComments.css = `
 }
 
 /* Force override of every button */
-.wl-admin-actions .wl-btn,
-.wl-admin-actions button.wl-btn,
+
 .wl-comment-status .wl-btn {
   margin: 0 !important;
   border: none !important;
