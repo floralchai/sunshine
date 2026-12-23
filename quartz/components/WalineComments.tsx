@@ -1305,50 +1305,6 @@ WalineComments.css = `
 .wl-comment-status .wl-btn:nth-child(3) { transform: rotate(-0.8deg) !important; }
 .wl-admin-actions .wl-sticky            { transform: rotate(1.4deg) !important; }
 
-/* Pastel sticky-note colors */
-.wl-admin-actions .wl-approved,
-.wl-admin-actions button.wl-approved {
-  background: #ffd6e7 !important;
-  color: #9b3a6b !important;
-}
-
-.wl-admin-actions .wl-waiting,
-.wl-admin-actions button.wl-waiting {
-  background: #d4f5d8 !important;
-  color: #2f6b3a !important;
-}
-
-.wl-admin-actions .wl-spam,
-.wl-admin-actions button.wl-spam {
-  background: #d6e8ff !important;
-  color: #2a4f8f !important;
-}
-
-.wl-admin-actions .wl-sticky,
-.wl-admin-actions button.wl-sticky {
-  background: #ffe8c2 !important;
-  color: #8a5a1a !important;
-}
-
-/* Hover effect */
-.wl-admin-actions .wl-btn:hover {
-  transform: rotate(0deg) translateY(-2px) !important;
-  box-shadow:
-    2px 5px 10px rgba(0, 0, 0, 0.15),
-    0 1px 0 rgba(255, 255, 255, 0.5) inset !important;
-}
-
-/* Disabled state */
-.wl-admin-actions .wl-btn:disabled {
-  opacity: 0.75 !important;
-  transform: none !important;
-  cursor: default !important;
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.08) !important;
-}
-
-/* End of sticky-note style for Waline admin buttons */
-
-
 /* Optional admin login. Logged-in row: avatar, name, then a small square
    log-out button, all on one line. */
 .waline-comments #waline-comments-mount .wl-login-info {
