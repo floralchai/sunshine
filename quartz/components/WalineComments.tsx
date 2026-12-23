@@ -1625,6 +1625,49 @@ button.wl-sticky {
 }
 /* ===== Force sticky-note style (very high specificity) ===== */
 
+
+/* Pastel sticky-note fills for Waline moderation buttons.
+   Match the status classes directly: Waline does not guarantee a .wl-btn class. */
+.waline-comments #waline-comments-mount .wl-card .wl-admin-actions .wl-approved,
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-approved,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-approved,
+.waline-comments #waline-comments-mount button.wl-approved,
+.waline-comments #waline-comments-mount .wl-approved {
+  background: linear-gradient(160deg, #fff0f5, #f9dce8) !important;
+  background-color: #f9dce8 !important;
+  color: #8c526b !important;
+  border-color: #efbfd0 !important;
+}
+.waline-comments #waline-comments-mount .wl-card .wl-admin-actions .wl-waiting,
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-waiting,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-waiting,
+.waline-comments #waline-comments-mount button.wl-waiting,
+.waline-comments #waline-comments-mount .wl-waiting {
+  background: linear-gradient(160deg, #f5f8df, #e7efc6) !important;
+  background-color: #e7efc6 !important;
+  color: #687546 !important;
+  border-color: #d3dfad !important;
+}
+.waline-comments #waline-comments-mount .wl-card .wl-admin-actions .wl-spam,
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-spam,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-spam,
+.waline-comments #waline-comments-mount button.wl-spam,
+.waline-comments #waline-comments-mount .wl-spam {
+  background: linear-gradient(160deg, #edf4ff, #dceaff) !important;
+  background-color: #dceaff !important;
+  color: #536f9d !important;
+  border-color: #bfd4f2 !important;
+}
+.waline-comments #waline-comments-mount .wl-card .wl-admin-actions .wl-sticky,
+.waline-comments #waline-comments-mount .wl-admin-actions .wl-sticky,
+.waline-comments #waline-comments-mount .wl-comment-status .wl-sticky,
+.waline-comments #waline-comments-mount button.wl-sticky,
+.waline-comments #waline-comments-mount .wl-sticky {
+  background: linear-gradient(160deg, #fff6df, #ffe9bd) !important;
+  background-color: #ffe9bd !important;
+  color: #8a6841 !important;
+  border-color: #f0d39d !important;
+}
 `
 
 WalineComments.afterDOMLoaded = walineClientScript
