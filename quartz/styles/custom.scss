@@ -518,67 +518,6 @@ ul.tags a:hover {
   touch-action: manipulation;
 }
 
-.wl-admin-actions.wl-admin-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 10px 4px;
-}
-
-.wl-admin-actions.wl-admin-actions button {
-  position: relative;
-  min-width: 64px;
-  min-height: 56px;
-  margin: 0;
-  padding: 14px 10px 8px;
-  border: 0;
-  border-radius: 2px 2px 14px 2px / 2px 2px 6px 2px; /* slight curl */
-  background: linear-gradient(175deg, #fff9b0 0%, #fff48a 80%, #f2e56b 100%);
-  color: #4a4327;
-  font-family: "Comic Sans MS", "Segoe Print", cursive;
-  font-size: 13px;
-  line-height: 1.2;
-  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
-  transform: rotate(-3deg);
-  transition: transform 0.15s, box-shadow 0.15s;
-  cursor: pointer;
-}
-
-/* strip of tape */
-.wl-admin-actions.wl-admin-actions button::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  width: 34px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  transform: translateX(-50%) rotate(2deg);
-}
-
-/* alternate colors and tilt */
-.wl-admin-actions.wl-admin-actions button:nth-child(3n+2) {
-  background: #ffd1dc;
-  transform: rotate(2deg);
-}
-
-.wl-admin-actions.wl-admin-actions button:nth-child(3n) {
-  background: #c9ecff;
-  transform: rotate(-1deg);
-}
-
-.wl-admin-actions.wl-admin-actions button:hover,
-.wl-admin-actions.wl-admin-actions button:focus-visible {
-  transform: rotate(0) translateY(-3px);
-  box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.22);
-}
-
-.wl-admin-actions.wl-admin-actions button:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
 @media (max-width: 800px) {
   .page {
     width: 100%;

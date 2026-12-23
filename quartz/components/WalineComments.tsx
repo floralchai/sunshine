@@ -1497,12 +1497,133 @@ WalineComments.css = `
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting,
 .waline-comments #waline-comments-mount .wl-btn.wl-spam {
   margin: 0 !important;
-  border-right: 0 !important;
 }
 .waline-comments #waline-comments-mount .wl-btn.wl-approved + .wl-btn,
 .waline-comments #waline-comments-mount .wl-btn.wl-waiting + .wl-btn {
   margin-inline-start: 0 !important;
 }
+
+/* ===== Force sticky-note style (very high specificity) ===== */
+
+.wl-card .wl-admin-actions,
+.wl-admin-actions.wl-admin-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 0 !important;
+  margin: 0.35rem 0 !important;
+}
+
+.wl-card .wl-comment-status,
+.wl-comment-status {
+  display: flex !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Force every button to be small sticky notes */
+.wl-card .wl-admin-actions button,
+.wl-card .wl-admin-actions .wl-btn,
+.wl-admin-actions button,
+.wl-admin-actions .wl-btn,
+.wl-comment-status button,
+.wl-comment-status .wl-btn {
+  all: unset !important;                     /* reset almost everything */
+  display: inline-block !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+
+  min-width: 48px !important;
+  min-height: 38px !important;
+  padding: 8px 7px 5px !important;
+  margin: 0 !important;
+
+  border: none !important;
+  border-radius: 2px 2px 10px 2px / 2px 2px 4px 2px !important;
+  outline: none !important;
+
+  font-family: "Comic Sans MS", "Segoe Print", cursive !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+
+  box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+/* Tape strip */
+.wl-card .wl-admin-actions button::before,
+.wl-admin-actions button::before,
+.wl-comment-status button::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -4px !important;
+  left: 50% !important;
+  width: 24px !important;
+  height: 9px !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12) !important;
+  transform: translateX(-50%) rotate(2deg) !important;
+  border-radius: 1px !important;
+  pointer-events: none !important;
+}
+
+/* Individual colors + tilt */
+.wl-card .wl-admin-actions .wl-approved,
+.wl-admin-actions .wl-approved,
+button.wl-approved {
+  background: linear-gradient(175deg, #ffd6e7, #ffc2d9) !important;
+  color: #9b3a6b !important;
+  transform: rotate(-2.2deg) !important;
+}
+
+.wl-card .wl-admin-actions .wl-waiting,
+.wl-admin-actions .wl-waiting,
+button.wl-waiting {
+  background: linear-gradient(175deg, #d4f5d8, #b8ebc0) !important;
+  color: #2f6b3a !important;
+  transform: rotate(1.8deg) !important;
+}
+
+.wl-card .wl-admin-actions .wl-spam,
+.wl-admin-actions .wl-spam,
+button.wl-spam {
+  background: linear-gradient(175deg, #d6e8ff, #c0d9ff) !important;
+  color: #2a4f8f !important;
+  transform: rotate(-1.4deg) !important;
+}
+
+.wl-card .wl-admin-actions .wl-sticky,
+.wl-admin-actions .wl-sticky,
+button.wl-sticky {
+  background: linear-gradient(175deg, #ffe8c2, #ffd9a0) !important;
+  color: #8a5a1a !important;
+  transform: rotate(2deg) !important;
+}
+
+/* Hover */
+.wl-card .wl-admin-actions button:hover,
+.wl-admin-actions button:hover,
+.wl-comment-status button:hover {
+  transform: rotate(0deg) translateY(-2px) !important;
+  box-shadow: 3px 6px 10px rgba(0, 0, 0, 0.22) !important;
+  z-index: 2 !important;
+}
+
+/* Disabled */
+.wl-card .wl-admin-actions button:disabled,
+.wl-admin-actions button:disabled {
+  opacity: 0.55 !important;
+  transform: none !important;
+  cursor: default !important;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.1) !important;
+}
+/* ===== Force sticky-note style (very high specificity) ===== */
 
 `
 
