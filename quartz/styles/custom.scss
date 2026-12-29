@@ -2540,3 +2540,68 @@ button.wl-sticky {
   color: #8a6841 !important;
   border-color: #f0d39d !important;
 }
+
+
+/* ==========================================================
+   TABLET / 960px VIEWPORT: KEEP THE RIGHT SIDEBAR BESIDE THE
+   ARTICLE INSTEAD OF LETTING THE TABLET GRID DROP IT BELOW.
+   This only adjusts the intermediate 801–1100px range.
+   ========================================================== */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .page > #quartz-body {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(185px, 205px) minmax(0, 1fr) minmax(185px, 205px) !important;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "grid-sidebar-left grid-header grid-sidebar-right"
+      "grid-sidebar-left grid-center grid-sidebar-right"
+      "grid-sidebar-left grid-footer grid-sidebar-right" !important;
+    column-gap: 8px;
+    padding-inline: .65rem;
+  }
+
+  #quartz-body > .sidebar.left,
+  #quartz-body > .sidebar.right {
+    box-sizing: border-box;
+    min-width: 0;
+    width: auto;
+    padding: .75rem .6rem 1rem !important;
+  }
+
+  #quartz-body > .sidebar.right {
+    position: sticky !important;
+    top: 0 !important;
+    align-self: stretch !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    flex-direction: column !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    gap: .8rem !important;
+  }
+
+  #quartz-body > .sidebar.right > * {
+    box-sizing: border-box;
+    flex: 0 1 auto !important;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  #quartz-body > .center,
+  #quartz-body > .page-header,
+  #quartz-body > .page-footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #quartz-body > .center {
+    overflow-wrap: anywhere;
+  }
+}
