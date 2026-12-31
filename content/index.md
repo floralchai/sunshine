@@ -1,5 +1,5 @@
 ---
-title: Tawny Flor — Home
+title: Tawnyflor — home
 description: Personal portfolio, notes and projects.
 tags:
   - home
@@ -8,9 +8,9 @@ cssclasses:
   - wikipedia
 ---
 [⟵ back to floralchai](https://floralchai.github.io/24/index.html)
-# Welcome to Tawny Flor
+# Welcome to Tawnyflor
 
-Welcome to my personal website also known as Tawny Flor — a space for my portfolio, projects, notes and ideas. My main website is in [here](https://floralchai.github.io/24/) named as Floralchai.
+Welcome to my personal website also known as Tawnyflor — a space for my portfolio, projects, notes and ideas. My main website is in [here](https://floralchai.github.io/24/) named as Floralchai.
 
 This website is built with **Obsidian and Quartz**, with a Wikipedia inspired layout and pastel rainbow accents. Love how I themed this way because it is like long rainbow gummies for me.
 
